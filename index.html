@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d50">
+<meta name="description" content="Kendini tanıma günlüğü: planlarınızı, yaptıklarınızı, üzüntülerinizi ve mutluluklarınızı yazın; haftalık ve aylık raporlarla kendinizi tanıyın. Kayıtlar yalnızca sizin cihazınızda kalır.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gün Muhasebem">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Gün Muhasebem – Kendini Tanıma Günlüğü">
+<meta property="og:description" content="Ne planladım, ne yaptım, beni ne üzdü, ne mutlu etti? Haftalık ve aylık raporlarla kendinizi tanıyın.">
+<meta property="og:image" content="https://dilprogramlari.github.io/gun-muhasebem/ikon-512.png">
+<title>Gün Muhasebem — Kendini Tanıma Günlüğü</title>
+<style>
+:root{
+  --zemin:#f6f1e7; --kart:#fffdf8; --murekkep:#2b2a27; --soluk:#6f6a60; --cizgi:#e4dccb;
+  --ana:#2f5d50; --ana-acik:#dfeae5; --yesil:#3b7a4a; --yesil-acik:#e3f0e3;
+  --kirmizi:#a6453a; --kirmizi-acik:#f6e3df; --sari:#b9862b; --sari-acik:#f7ecd4;
+  --mavi:#3d5f8a; --mavi-acik:#e2e9f3;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ust{background:var(--ana);color:#fff;padding:14px 20px 0}
+.ust-ic{max-width:1000px;margin:0 auto}
+.marka h1{font-size:1.6rem;letter-spacing:.3px}
+.marka p{margin:0;opacity:.8;font-size:.9rem}
+nav{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#fff;opacity:.75;padding:9px 14px;border-radius:8px 8px 0 0;font-weight:600}
+nav button.aktif{background:var(--zemin);color:var(--ana);opacity:1}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.sekme{display:none}.sekme.aktif{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.kart h2{font-size:1.2rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.kart .alt{color:var(--soluk);font-size:.88rem;margin:0 0 10px}
+.isaret{display:inline-block;width:12px;height:12px;border-radius:50%}
+.tarih-cubuk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tarih-cubuk h2{font-size:1.35rem;flex:1;min-width:220px}
+.dugme{border:1px solid var(--cizgi);background:var(--kart);border-radius:9px;padding:7px 13px}
+.dugme:hover{border-color:var(--ana)}
+.dugme.ana{background:var(--ana);border-color:var(--ana);color:#fff}
+.dugme.tehlike{color:var(--kirmizi);border-color:#e3bdb7}
+.dugme.kucuk{padding:3px 9px;font-size:.85rem}
+.ozet-satir{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.rozet{background:var(--ana-acik);color:var(--ana);border-radius:20px;padding:3px 11px;font-size:.85rem;font-weight:600}
+.rozet.y{background:var(--yesil-acik);color:var(--yesil)}.rozet.k{background:var(--kirmizi-acik);color:var(--kirmizi)}.rozet.s{background:var(--sari-acik);color:var(--sari)}
+form.ekle{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+form.ekle input[type=text]{flex:1;min-width:200px;border:1px solid var(--cizgi);border-radius:9px;padding:8px 11px;background:#fff}
+form.ekle select,.sebep select{border:1px solid var(--cizgi);border-radius:9px;padding:7px 8px;background:#fff;max-width:200px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ana-acik);border-color:var(--ana)}
+.blok-baslik{font-weight:700;font-size:.92rem;margin:14px 0 6px;display:flex;align-items:center;gap:8px}
+.blok-baslik small{font-weight:400;color:var(--soluk)}
+ul.liste{list-style:none;margin:0;padding:0}
+ul.liste li{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid var(--cizgi);border-radius:10px;margin-bottom:6px;background:#fff;flex-wrap:wrap}
+li .metin{flex:1;min-width:180px}
+li .metin span.yazi{white-space:pre-wrap}
+.cip{display:inline-block;font-size:.72rem;background:#f0ece2;color:var(--soluk);border-radius:12px;padding:1px 8px;margin-left:4px;vertical-align:1px}
+.cip.pd{background:var(--mavi-acik);color:var(--mavi)}
+.cip.dun{background:var(--sari-acik);color:var(--sari)}
+.durumlar{display:flex;gap:4px;flex-wrap:wrap}
+.durumlar button{border:1px solid var(--cizgi);background:#fff;border-radius:8px;padding:3px 9px;font-size:.84rem}
+.durumlar button[data-d=yapildi].secili{background:var(--yesil);border-color:var(--yesil);color:#fff}
+.durumlar button[data-d=kismen].secili{background:var(--sari);border-color:var(--sari);color:#fff}
+.durumlar button[data-d=yapilamadi].secili{background:var(--kirmizi);border-color:var(--kirmizi);color:#fff}
+li.d-yapildi{border-left:4px solid var(--yesil)}li.d-kismen{border-left:4px solid var(--sari)}li.d-yapilamadi{border-left:4px solid var(--kirmizi)}
+li.d-yapildi .yazi{color:#4f5f52}
+.yildiz{border:0;background:none;font-size:1.05rem;color:#d4cbb7;padding:0 2px;line-height:1.4}
+.yildiz.on{color:var(--sari)}
+.sil{border:0;background:none;color:#b9b2a3;font-size:1.2rem;line-height:1;padding:0 4px}
+.sil:hover{color:var(--kirmizi)}
+.sebep{width:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.86rem;color:var(--soluk);padding-left:28px}
+.bos{color:var(--soluk);font-size:.88rem;font-style:italic;padding:4px 2px}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.iki{grid-template-columns:1fr}}
+.kart.uzuntu{border-top:4px solid var(--mavi)}.kart.mutluluk{border-top:4px solid var(--sari)}.kart.sukur{border-top:4px solid var(--yesil)}.kart.plan{border-top:4px solid var(--ana)}
+.olcek{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.olcek button{border:1px solid var(--cizgi);background:#fff;border-radius:9px;padding:5px 10px;font-size:.86rem}
+.olcek button.secili{background:var(--ana);color:#fff;border-color:var(--ana)}
+textarea{width:100%;min-height:110px;border:1px solid var(--cizgi);border-radius:10px;padding:10px;background:#fff;resize:vertical}
+input.tek{width:100%;border:1px solid var(--cizgi);border-radius:9px;padding:8px 11px;background:#fff}
+.bant{background:var(--sari-acik);border:1px solid #ead7ad;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bant.demo{background:var(--mavi-acik);border-color:#c5d3e6}
+.bant p{margin:0;flex:1;min-width:220px}
+/* takvim */
+.takvim{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.takvim .bas{font-size:.75rem;color:var(--soluk);text-align:center;font-weight:600}
+.takvim button{aspect-ratio:1/1;border:1px solid var(--cizgi);border-radius:9px;background:#fff;font-size:.85rem;position:relative;padding:0}
+.takvim button.bugun{outline:2px solid var(--ana)}
+.takvim button .nokta{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:6px;height:6px;border-radius:50%}
+.takvim .bosluk{visibility:hidden}
+.lejant{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--soluk);margin-top:8px}
+.lejant i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.gun-satiri{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--cizgi);border-radius:10px;background:#fff;margin-bottom:6px;cursor:pointer;flex-wrap:wrap}
+.gun-satiri:hover{border-color:var(--ana)}
+.gun-satiri .on-izleme{color:var(--soluk);font-size:.85rem;width:100%}
+mark{background:#fde9a8;padding:0 1px}
+/* rapor */
+.donemler{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.donemler button{border:1px solid var(--cizgi);background:#fff;border-radius:20px;padding:6px 14px}
+.donemler button.secili{background:var(--ana);color:#fff;border-color:var(--ana)}
+.donemler input{border:1px solid var(--cizgi);border-radius:8px;padding:5px 8px;background:#fff}
+.kutular{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kutu{background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px}
+.kutu b{display:block;font-size:1.5rem;font-family:Georgia,serif;color:var(--ana)}
+.kutu span{font-size:.82rem;color:var(--soluk)}
+.kutu small{display:block;font-size:.75rem;margin-top:2px}
+.cubuklar{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.cubuk{display:grid;grid-template-columns:170px 1fr 92px;gap:8px;align-items:center;font-size:.88rem}
+@media(max-width:560px){.cubuk{grid-template-columns:110px 1fr 80px}}
+.cubuk .iz{background:#efe9dc;border-radius:6px;height:14px;overflow:hidden}
+.cubuk .iz i{display:block;height:100%;background:var(--ana);border-radius:6px}
+.cubuk .iz i.y{background:var(--yesil)}.cubuk .iz i.k{background:var(--kirmizi)}.cubuk .iz i.m{background:var(--mavi)}.cubuk .iz i.s{background:var(--sari)}
+.cubuk b{font-weight:600;text-align:right;white-space:nowrap}
+.sutunlar{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:8px;border-bottom:1px solid var(--cizgi);overflow-x:auto}
+.sutun{flex:1;min-width:26px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.7rem;color:var(--soluk)}
+.sutun i{display:block;width:70%;background:var(--ana);border-radius:5px 5px 0 0;min-height:2px}
+.sutun em{font-style:normal;color:var(--murekkep);font-size:.72rem}
+.sutun-etiket{display:flex;gap:6px;overflow-x:auto}
+.sutun-etiket span{flex:1;min-width:26px;text-align:center;font-size:.68rem;color:var(--soluk)}
+.kelime-bulut{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kelime-bulut span{background:#f2ede2;border-radius:16px;padding:2px 10px;font-size:.85rem}
+.kelime-bulut span b{color:var(--soluk);font-weight:400;font-size:.75rem;margin-left:3px}
+.ornekler{margin:4px 0 0;padding-left:18px;color:#4a463f;font-size:.88rem}
+.yorum{background:#fff;border:1px solid var(--cizgi);border-left:4px solid var(--ana);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.yorum h3{font-size:1.02rem;margin-bottom:4px;color:var(--ana)}
+.yorum p{margin:6px 0}
+.yorum ul{margin:6px 0;padding-left:20px}
+.uyari-not{font-size:.8rem;color:var(--soluk);margin-top:8px}
+table.tablo{width:100%;border-collapse:collapse;font-size:.88rem}
+table.tablo td,table.tablo th{border-bottom:1px solid var(--cizgi);padding:6px 6px;text-align:left;vertical-align:top}
+table.tablo th{font-size:.8rem;color:var(--soluk);font-weight:600}
+.arac-cubuk{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--murekkep);color:#fff;padding:9px 18px;border-radius:20px;font-size:.9rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.gor{opacity:.93}
+nav button i{font-style:normal;margin-right:6px;opacity:.85}
+.kisa{display:none}
+.ust{padding-top:calc(14px + env(safe-area-inset-top))}
+@media(max-width:640px){
+  html{font-size:16.5px}
+  .ust{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+  .marka h1{font-size:1.3rem}.marka p{display:none}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0;gap:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ana);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+  nav button{border-radius:10px;padding:7px 2px;font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:1px;opacity:.8}
+  nav button i{margin:0;font-size:1.15rem;line-height:1.2}
+  nav button.aktif{background:rgba(255,255,255,.16);color:#fff}
+  .uzun{display:none}.kisa{display:inline}
+  main{padding:12px 10px calc(90px + env(safe-area-inset-bottom))}
+  .kart{padding:14px 13px;border-radius:12px}
+  .tarih-cubuk{gap:6px}
+  .tarih-cubuk h2{font-size:1.08rem;min-width:0;flex:1 1 60%}
+  .tarih-cubuk input[type=date]{order:9;flex:1}
+  .dugme{min-height:40px}
+  form.ekle input[type=text]{min-width:100%}
+  form.ekle select{flex:1;max-width:none}
+  form.ekle .dugme{min-width:80px}
+  ul.liste li{position:relative;padding-right:34px}
+  ul.liste li .sil{position:absolute;top:6px;right:4px;font-size:1.35rem;padding:2px 8px}
+  .durumlar{width:100%;padding-left:0;margin-right:-26px}
+  .durumlar button{flex:1;min-height:40px;font-size:.84rem;white-space:nowrap;padding:4px 4px}
+  .sebep{padding-left:0}
+  .sebep select{flex:1;max-width:none}
+  .olcek button{flex:1 1 30%;min-height:40px;padding:5px 4px}
+  .cubuk{grid-template-columns:105px 1fr 74px;font-size:.82rem}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  footer.gm-imza{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+}
+.bant.kur{background:var(--ana-acik);border-color:#bcd3ca}
+.bant.guncel{background:var(--yesil-acik);border-color:#bcd9bf}
+.adimlar{margin:6px 0 0;padding-left:20px}
+.adimlar li{margin:4px 0}
+.paylas-simge{display:inline-block;border:1.5px solid currentColor;border-radius:3px;width:13px;height:13px;position:relative;vertical-align:-1px;margin:0 2px}
+.paylas-simge:after{content:"↑";position:absolute;top:-9px;left:1px;font-size:11px;font-weight:700}
+.platform{border-top:1px solid var(--cizgi);padding-top:10px;margin-top:10px}
+.platform h3{font-size:1rem}
+footer.gm-imza{text-align:center;color:var(--ana);opacity:.55;padding:10px 0 26px}
+.rapor-baslik-yazdir{display:none}
+@media print{
+  html{font-size:12.5px}
+  body{background:#fff}
+  .ust,nav,.donemler,.arac-cubuk,.bant,.yazdirma,footer.gm-imza{display:none!important}
+  main{padding:0;max-width:none}
+  .kart{break-inside:avoid;border-color:#ccc}
+  .yorum{break-inside:avoid}
+  .rapor-baslik-yazdir{display:block;margin-bottom:10px}
+  .sekme{display:none!important}.sekme.yazdir{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="ust"><div class="ust-ic">
+  <div class="marka"><h1>Gün Muhasebem</h1><p>Kendini tanıma günlüğü · Ne planladım, ne yaptım, beni ne üzdü, ne mutlu etti?</p></div>
+  <nav>
+    <button data-sekme="bugun" class="aktif"><i aria-hidden="true">✎</i>Günlük</button>
+    <button data-sekme="gecmis"><i aria-hidden="true">▦</i>Geçmiş</button>
+    <button data-sekme="rapor"><i aria-hidden="true">◔</i><span class="uzun">Raporlar ve Yorum</span><span class="kisa">Rapor</span></button>
+    <button data-sekme="ayar"><i aria-hidden="true">⚙</i><span class="uzun">Kurulum ve Yedek</span><span class="kisa">Ayarlar</span></button>
+  </nav>
+</div></header>
+
+<main>
+  <div id="demo-bant"></div>
+  <section class="sekme aktif" id="s-bugun"></section>
+  <section class="sekme" id="s-gecmis"></section>
+  <section class="sekme" id="s-rapor"></section>
+  <section class="sekme" id="s-ayar"></section>
+</main>
+
+<footer class="gm-imza"><svg class="imza-logo" viewBox="4 25 102 32" width="64" height="20" role="img" aria-label="imza"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M8 40 C24 30 40 30 52 42 L55 38 L58 42 C70 30 86 30 102 40"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7" d="M52 42 L55 52 L58 42"/></svg></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ Sabitler ============ */
+const ALANLAR = ['Aile','İş','İbadet / Maneviyat','Sağlık / Spor','Okuma / Öğrenme','İnsan ilişkileri','Ev işleri','Kendim','Para','Diğer'];
+const SEBEPLER = ['Zaman yetmedi','Unuttum','İçimden gelmedi','Yorgundum / rahatsızdım','Beklenmedik iş çıktı','Başkasına bağlıydı','Plan çok büyüktü','Vazgeçtim / gereksizdi'];
+const SEBEP_ONERI = {
+  'Zaman yetmedi':'Günlük plan sayısını biraz azaltmak ya da her işin yanına tahmini süresini yazmak işe yarayabilir. Gün, kâğıt üzerinde göründüğünden daha kısadır.',
+  'Unuttum':'Planı sabah yazdıktan sonra öğle saatinde bir kez daha gözden geçirmek ya da önemli işi belirli bir saate bağlamak (“ikindiden sonra”) unutmayı azaltır.',
+  'İçimden gelmedi':'İsteksizlik sık tekrar ediyorsa işi “10 dakikalık başlangıç” hâline getirmek ya da yanına bu işin neden önemli olduğunu bir cümleyle yazmak yardımcı olabilir.',
+  'Yorgundum / rahatsızdım':'Enerji isteyen işleri gün içinde kendinizi en dinç hissettiğiniz saatlere koymak; uyku ve dinlenmeyi de planın bir parçası saymak düşünülebilir.',
+  'Beklenmedik iş çıktı':'Günü tamamen doldurmayıp beklenmedik işler için bir boşluk bırakmak planların daha az bozulmasını sağlar.',
+  'Başkasına bağlıydı':'Başkasına bağlı işlerde planı “şu kişiye haber vermek” gibi sizin elinizdeki ilk adım olarak yazmak, ölçülebilir hâle getirir.',
+  'Plan çok büyüktü':'Büyük işleri parçalara bölüp her gün yalnızca bir parçayı yazmak, hem yapma oranını hem de içinizdeki başarı duygusunu artırır.',
+  'Vazgeçtim / gereksizdi':'Bu sebep sık görülüyorsa, plan yazarken “Bu gerçekten gerekli mi?” diye bir an durmak listeyi sadeleştirir.'
+};
+const RUH = ['','Çok zor','Zor','Orta','İyi','Çok iyi'];
+const ENERJI = ['','Çok düşük','Düşük','Orta','Yüksek','Çok yüksek'];
+const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUNLER = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const ANAHTAR = 'gunMuhasebem.v1', DEMO_ANAHTAR = 'gunMuhasebem.ornek';
+const DURAK = new Set(('ve veya ile bir bu şu o da de ki mi mı mu mü çok daha en gibi için ama fakat ancak ben sen biz siz onlar beni bana benim bende benden bizi bize bizim onu ona onun ne neden niye nasıl hiç her şey bugün dün yarın oldu olan olarak olması olmak oldum olmadı olduğu var yok değil kadar sonra önce diye artık yine hem ise ya bile sadece çünkü zaten biraz tekrar şimdi böyle öyle şöyle kendi kendimi kendime iyi gün günü günde bunu buna bunun şunu onlar onları onlarla bütün tüm yani gene epey hep ettim ettik etti yaptım yaptık yaptı yapmak yapamadım geldi gitti aldım verdi').split(' '));
+
+/* ============ Veri ============ */
+let ornekMod = sessionStorage.getItem('gm.ornek') === '1';
+let veri = yukle();
+function yukle(){
+  try{ const v = JSON.parse(localStorage.getItem(ornekMod ? DEMO_ANAHTAR : ANAHTAR)); if(v && v.gunler) return v; }catch(e){}
+  return {surum:1, gunler:{}};
+}
+function kaydet(){
+  for(const k of Object.keys(veri.gunler)) if(gunBosMu(veri.gunler[k])) delete veri.gunler[k];
+  localStorage.setItem(ornekMod ? DEMO_ANAHTAR : ANAHTAR, JSON.stringify(veri));
+}
+function bosGun(){ return {planlar:[],uzuntuler:[],mutluluklar:[],sukurler:[],ogrendim:'',not:'',ruh:null,enerji:null}; }
+function gunBosMu(g){ return !g.planlar.length && !g.uzuntuler.length && !g.mutluluklar.length && !g.sukurler.length && !(g.ogrendim||'').trim() && !(g.not||'').trim() && !g.ruh && !g.enerji; }
+function gun(s, olustur){
+  let g = veri.gunler[s];
+  if(!g){ if(!olustur) return null; g = veri.gunler[s] = bosGun(); }
+  const b = bosGun(); for(const k in b) if(g[k] === undefined) g[k] = b[k];
+  return g;
+}
+const yeniId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+/* ============ Yardımcılar ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tarihStr = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const strTarih = s => { const [y,m,g] = s.split('-').map(Number); return new Date(y, m-1, g); };
+const gunEkle = (s,n) => { const d = strTarih(s); d.setDate(d.getDate()+n); return tarihStr(d); };
+const gunFarki = (a,b) => Math.round((strTarih(b) - strTarih(a)) / 864e5);
+const uzunTarih = s => { const d = strTarih(s); return d.getDate()+' '+AYLAR[d.getMonth()]+' '+d.getFullYear()+', '+GUNLER[d.getDay()]; };
+const kisaTarih = s => { const d = strTarih(s); return d.getDate()+' '+AYLAR[d.getMonth()].slice(0,3); };
+const bugun = () => tarihStr(new Date());
+const yuzde = x => '%' + Math.round(x*100);
+const ort = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const bir = x => x == null ? '–' : x.toFixed(1).replace('.',',');
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('gor'); clearTimeout(toast.z); toast.z = setTimeout(()=>t.classList.remove('gor'), 2200); }
+function secenekler(liste, secili, bos){ return (bos ? `<option value="">${bos}</option>` : '') + liste.map(x=>`<option${x===secili?' selected':''}>${esc(x)}</option>`).join(''); }
+const PUAN = {yapildi:1, kismen:.5, yapilamadi:0};
+function normalMetin(s){ return s.toLocaleLowerCase('tr').replace(/[^a-zçğıöşüâîû0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
+
+/* ============ Sekmeler ============ */
+let aktifSekme = 'bugun';
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => sekmeAc(b.dataset.sekme));
+function sekmeAc(ad){
+  aktifSekme = ad;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('aktif', b.dataset.sekme === ad));
+  document.querySelectorAll('.sekme').forEach(s => s.classList.toggle('aktif', s.id === 's-'+ad));
+  ({bugun:renderBugun, gecmis:renderGecmis, rapor:renderRapor, ayar:renderAyar})[ad]();
+  renderOrnekBant();
+  window.scrollTo(0,0);
+}
+/* ============ Kurulum, güncelleme, yedek hatırlatma ============ */
+const SITE = 'https://dilprogramlari.github.io/gun-muhasebem/';
+const kurulu = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ios = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const android = () => /android/i.test(navigator.userAgent);
+const dosyadan = () => location.protocol === 'file:';
+let kurIstemi = null, bekleyenSW = null, guncellemeIstendi = false;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); kurIstemi = e; renderOrnekBant(); if(aktifSekme==='ayar') renderAyar(); });
+window.addEventListener('appinstalled', () => { kurIstemi = null; toast('Uygulama kuruldu.'); renderOrnekBant(); });
+if('serviceWorker' in navigator && !dosyadan()){
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const bak = w => { if(w && navigator.serviceWorker.controller){ bekleyenSW = w; renderOrnekBant(); } };
+    if(reg.waiting) bak(reg.waiting);
+    reg.addEventListener('updatefound', () => { const w = reg.installing; if(w) w.addEventListener('statechange', () => { if(w.state === 'installed') bak(w); }); });
+    document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') reg.update().catch(()=>{}); });
+  }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if(guncellemeIstendi) location.reload(); });
+}
+if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+
+function renderOrnekBant(){
+  const b = [];
+  if(ornekMod) b.push(`<div class="bant demo"><p><b>Örnek veri modundasınız.</b> Burada gördüğünüz kayıtlar uygulamayı denemeniz için üretildi; kendi günlüğünüz etkilenmez.</p><button class="dugme ana" data-is="ornek-cik">Kendi günlüğüme dön</button></div>`);
+  if(bekleyenSW) b.push(`<div class="bant guncel"><p><b>Yeni sürüm hazır.</b> Kayıtlarınız korunur.</p><button class="dugme ana" data-is="guncelle">Şimdi güncelle</button></div>`);
+  if(!kurulu() && !localStorage.getItem('gm.kurKapali') && (kurIstemi || ios() || android() || dosyadan()))
+    b.push(`<div class="bant kur"><p><b>Gün Muhasebem'i cihazınıza kurun:</b> ana ekranda simgesiyle açılır, internetsiz çalışır.</p>${kurIstemi?'<button class="dugme ana" data-is="kur">Kur</button>':'<button class="dugme ana" data-is="kur-nasil">Nasıl kurulur?</button>'}<button class="dugme kucuk" data-is="kur-kapat">Kapat</button></div>`);
+  const gunSay = Object.keys(veri.gunler).length, son = localStorage.getItem('gm.sonYedek'), ertele = localStorage.getItem('gm.yedekErtele');
+  if(!ornekMod && gunSay >= 5 && (!son || gunFarki(son, bugun()) >= 14) && (!ertele || ertele <= bugun()))
+    b.push(`<div class="bant"><p><b>Yedek zamanı.</b> ${son ? `Son yedeğinizin üzerinden ${gunFarki(son, bugun())} gün geçti.` : 'Henüz hiç yedek almadınız.'} Telefon kaybolur ya da uygulama silinirse günlük de gider.</p><button class="dugme ana" data-is="yedek-al">Şimdi yedekle</button><button class="dugme kucuk" data-is="yedek-ertele">Sonra</button></div>`);
+  $('#demo-bant').innerHTML = b.join('');
+}
+$('#demo-bant').addEventListener('click', e => {
+  const b = e.target.closest('[data-is]'); if(!b) return;
+  const is = b.dataset.is;
+  if(is === 'ornek-cik'){ sessionStorage.removeItem('gm.ornek'); location.reload(); }
+  if(is === 'guncelle' && bekleyenSW){ guncellemeIstendi = true; bekleyenSW.postMessage('hemen-guncelle'); }
+  if(is === 'kur') uygulamayiKur();
+  if(is === 'kur-nasil') sekmeAc('ayar');
+  if(is === 'kur-kapat'){ localStorage.setItem('gm.kurKapali','1'); renderOrnekBant(); }
+  if(is === 'yedek-al') yedekAl();
+  if(is === 'yedek-ertele'){ localStorage.setItem('gm.yedekErtele', gunEkle(bugun(), 3)); renderOrnekBant(); }
+});
+async function uygulamayiKur(){
+  if(!kurIstemi){ sekmeAc('ayar'); return; }
+  kurIstemi.prompt(); try{ await kurIstemi.userChoice; }catch(e){}
+  kurIstemi = null; renderOrnekBant(); if(aktifSekme==='ayar') renderAyar();
+}
+async function yedekAl(){
+  const ad = `gun-muhasebem-yedek-${bugun()}.json`;
+  const metin = JSON.stringify(veri, null, 1);
+  const bitti = () => { if(!ornekMod){ localStorage.setItem('gm.sonYedek', bugun()); localStorage.removeItem('gm.yedekErtele'); } renderOrnekBant(); if(aktifSekme==='ayar') renderAyar(); };
+  const dokunmatik = matchMedia('(pointer: coarse)').matches;
+  try{
+    const f = new File([metin], ad, {type:'application/json'});
+    if(dokunmatik && navigator.canShare && navigator.canShare({files:[f]})){
+      await navigator.share({files:[f], title:'Gün Muhasebem yedeği'});
+      bitti(); toast('Yedek kaydedildi.'); return;
+    }
+  }catch(err){ if(err && err.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([metin], {type:'application/json'})); a.download = ad;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  bitti(); toast('Yedek indirildi.');
+}
+
+/* ============ GÜNLÜK ============ */
+let seciliGun = bugun();
+function oncekiYazilanGun(s){
+  const ks = Object.keys(veri.gunler).filter(k => k < s).sort();
+  return ks.length ? ks[ks.length-1] : null;
+}
+function renderBugun(){
+  const g = gun(seciliGun) || bosGun();
+  const P = g.planlar;
+  const plan = P.filter(x => !x.plandisi);
+  const bekleyen = P.filter(x => x.durum === 'bekliyor');
+  const yapilan = P.filter(x => x.durum === 'yapildi' || x.durum === 'kismen');
+  const yapilamayan = P.filter(x => x.durum === 'yapilamadi');
+  const isaretli = plan.filter(x => x.durum !== 'bekliyor');
+  const oran = isaretli.length ? isaretli.reduce((a,x)=>a+PUAN[x.durum],0) / isaretli.length : null;
+
+  // dünden kalanlar
+  let bant = '';
+  const onc = oncekiYazilanGun(seciliGun);
+  if(onc && gunFarki(onc, seciliGun) <= 7){
+    const kalan = veri.gunler[onc].planlar.filter(x => (x.durum === 'bekliyor' || x.durum === 'yapilamadi') && !x.ileriAktarildi);
+    if(kalan.length) bant = `<div class="bant"><p><b>${kisaTarih(onc)}</b> gününden tamamlanmamış <b>${kalan.length}</b> iş var: ${kalan.slice(0,4).map(x=>esc(x.metin)).join(', ')}${kalan.length>4?'…':''}</p><button class="dugme ana" data-is="kalanlari-aktar" data-gun="${onc}">Bu güne aktar</button><button class="dugme kucuk" data-is="kalanlari-gec" data-gun="${onc}">Aktarma</button></div>`;
+  }
+
+  const durumBtn = (x,d,et) => `<button data-is="durum" data-d="${d}" class="${x.durum===d?'secili':''}">${et}</button>`;
+  const planHTML = x => `<li class="d-${x.durum}" data-id="${x.id}">
+      <button class="yildiz ${x.onemli?'on':''}" data-is="yildiz" title="Önemli iş olarak işaretle">★</button>
+      <div class="metin"><span class="yazi">${esc(x.metin)}</span><span class="cip">${esc(x.alan)}</span>${x.plandisi?'<span class="cip pd">plan dışı</span>':''}${x.aktarildi?'<span class="cip dun">önceki günden</span>':''}</div>
+      <div class="durumlar">${x.plandisi ? '' : durumBtn(x,'yapildi','✓ Yaptım') + durumBtn(x,'kismen','◐ Kısmen') + durumBtn(x,'yapilamadi','✗ Yapamadım')}</div>
+      <button class="sil" data-is="sil" data-liste="planlar" title="Sil">×</button>
+      ${x.durum==='yapilamadi' ? `<div class="sebep">Neden olmadı? <select data-is="sebep">${secenekler(SEBEPLER, x.sebep, '— seçiniz —')}</select>
+         ${x.ileriAktarildi ? '<span class="cip dun">sonraki güne aktarıldı</span>' : '<button class="dugme kucuk" data-is="yarina">Ertesi güne aktar →</button>'}</div>` : ''}
+    </li>`;
+  const liste = (a, bos) => a.length ? `<ul class="liste">${a.map(planHTML).join('')}</ul>` : `<div class="bos">${bos}</div>`;
+
+  const basitListe = (ad, a, bos, alanli) => a.length ? `<ul class="liste">${a.map(x=>`<li data-id="${x.id}"><div class="metin"><span class="yazi">${esc(x.metin)}</span>${alanli?`<span class="cip">${esc(x.alan)}</span>`:''}</div><button class="sil" data-is="sil" data-liste="${ad}" title="Sil">×</button></li>`).join('')}</ul>` : `<div class="bos">${bos}</div>`;
+  const ekleForm = (ad, ph, alanli, varsayilan) => `<form class="ekle" data-ekle="${ad}"><input type="text" placeholder="${ph}" required>${alanli?`<select title="Konu">${secenekler(ALANLAR, varsayilan)}</select>`:''}<button class="dugme ana">Ekle</button></form>`;
+  const olcek = (ad, deger, et) => `<div class="olcek" data-olcek="${ad}">${[1,2,3,4,5].map(i=>`<button data-v="${i}" class="${deger===i?'secili':''}">${i} · ${et[i]}</button>`).join('')}</div>`;
+
+  $('#s-bugun').innerHTML = `
+    <div class="tarih-cubuk">
+      <button class="dugme" data-is="gun-geri" title="Önceki gün">‹</button>
+      <h2>${uzunTarih(seciliGun)}${seciliGun===bugun()?' · <span style="color:var(--ana)">Bugün</span>':''}</h2>
+      <input type="date" class="dugme" id="tarih-sec" value="${seciliGun}">
+      ${seciliGun!==bugun()?'<button class="dugme" data-is="gun-bugun">Bugüne dön</button>':''}
+      <button class="dugme" data-is="gun-ileri" title="Sonraki gün">›</button>
+    </div>
+    ${bant}
+    <div class="kart plan">
+      <h2><span class="isaret" style="background:var(--ana)"></span>Bugün yapmak istediklerim</h2>
+      <p class="alt">Madde madde yazın. Gün içinde ya da akşam her maddeyi “Yaptım”, “Kısmen” ya da “Yapamadım” diye işaretleyin. ★ ile günün en önemli işlerini belirtebilirsiniz.</p>
+      <div class="ozet-satir">
+        <span class="rozet">${plan.length} plan</span>
+        <span class="rozet y">${yapilan.filter(x=>!x.plandisi).length} yapıldı</span>
+        <span class="rozet k">${yapilamayan.length} yapılamadı</span>
+        <span class="rozet s">${bekleyen.length} bekliyor</span>
+        ${oran!=null?`<span class="rozet">Gerçekleşme ${yuzde(oran)}</span>`:''}
+      </div>
+      ${ekleForm('planlar','Örneğin: Kitaptan 20 sayfa okumak', true, 'Kendim')}
+      <div class="blok-baslik">Planladıklarım <small>(henüz işaretlenmedi)</small></div>
+      ${liste(bekleyen, 'Bekleyen iş yok.')}
+      <div class="iki">
+        <div>
+          <div class="blok-baslik" style="color:var(--yesil)">✓ Yaptıklarım</div>
+          ${liste(yapilan, 'Henüz “yaptım” diye işaretlenen bir şey yok.')}
+          <form class="ekle" data-ekle="plandisi"><input type="text" placeholder="Planda yoktu ama yaptım…" required><select title="Konu">${secenekler(ALANLAR,'Kendim')}</select><button class="dugme">Ekle</button></form>
+        </div>
+        <div>
+          <div class="blok-baslik" style="color:var(--kirmizi)">✗ Yapamadıklarım</div>
+          ${liste(yapilamayan, 'Yapamadığım iş yok.')}
+        </div>
+      </div>
+    </div>
+
+    <div class="iki">
+      <div class="kart uzuntu">
+        <h2><span class="isaret" style="background:var(--mavi)"></span>Bugünkü üzüntülerim</h2>
+        <p class="alt">Beni bugün ne üzdü, ne yordu, ne kırdı? Her birini ayrı madde yazın.</p>
+        ${ekleForm('uzuntuler','Beni üzen bir şey…', true, 'Kendim')}
+        ${basitListe('uzuntuler', g.uzuntuler, 'Bugün için yazılmış bir üzüntü yok.', true)}
+      </div>
+      <div class="kart mutluluk">
+        <h2><span class="isaret" style="background:var(--sari)"></span>Bugünkü mutluluklarım</h2>
+        <p class="alt">Beni ne sevindirdi, neye gülümsedim? Küçük şeyler de değerlidir.</p>
+        ${ekleForm('mutluluklar','Beni mutlu eden bir şey…', true, 'Aile')}
+        ${basitListe('mutluluklar', g.mutluluklar, 'Bugün için yazılmış bir mutluluk yok.', true)}
+      </div>
+    </div>
+
+    <div class="iki">
+      <div class="kart sukur">
+        <h2><span class="isaret" style="background:var(--yesil)"></span>Bugün şükrettiklerim</h2>
+        <p class="alt">Bugün sahip olduğum ve kıymetini fark ettiğim nimetler (isteğe bağlı).</p>
+        ${ekleForm('sukurler','Şükrettiğim bir nimet…', false)}
+        ${basitListe('sukurler', g.sukurler, 'Henüz yazılmadı.', false)}
+      </div>
+      <div class="kart">
+        <h2>Günün genel hâli</h2>
+        <p class="alt">Bugün kendimi genel olarak nasıl hissettim?</p>
+        ${olcek('ruh', g.ruh, RUH)}
+        <p class="alt" style="margin-top:4px">Enerjim nasıldı?</p>
+        ${olcek('enerji', g.enerji, ENERJI)}
+      </div>
+    </div>
+
+    <div class="kart">
+      <h2>Bugün öğrendiğim bir şey</h2>
+      <p class="alt">Bir bilgi, bir ders, kendimle ilgili bir fark ediş… (isteğe bağlı)</p>
+      <input class="tek" id="ogrendim" value="${esc(g.ogrendim)}" placeholder="Bugün şunu öğrendim / fark ettim…">
+    </div>
+    <div class="kart">
+      <h2>Ekstra notlarım</h2>
+      <p class="alt">Aklıma gelen, kaydetmek istediğim her şey. Yazdıkça otomatik kaydedilir.</p>
+      <textarea id="not" placeholder="Serbest notlar…">${esc(g.not)}</textarea>
+    </div>`;
+}
+
+// olay yönetimi (Günlük)
+$('#s-bugun').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, ad = f.dataset.ekle, inp = f.querySelector('input'), sel = f.querySelector('select');
+  const metin = inp.value.trim(); if(!metin) return;
+  const g = gun(seciliGun, true);
+  if(ad === 'planlar') g.planlar.push({id:yeniId(), metin, alan:sel.value, durum:'bekliyor', onemli:false});
+  else if(ad === 'plandisi') g.planlar.push({id:yeniId(), metin, alan:sel.value, durum:'yapildi', plandisi:true});
+  else if(ad === 'sukurler') g.sukurler.push({id:yeniId(), metin});
+  else g[ad].push({id:yeniId(), metin, alan:sel.value});
+  kaydet(); renderBugun();
+  const yeni = document.querySelector(`#s-bugun form[data-ekle="${ad}"] input`); if(yeni) yeni.focus();
+});
+$('#s-bugun').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const olcekKutu = b.closest('[data-olcek]');
+  if(olcekKutu){ const g = gun(seciliGun, true), ad = olcekKutu.dataset.olcek, v = +b.dataset.v; g[ad] = g[ad] === v ? null : v; kaydet(); renderBugun(); return; }
+  const is = b.dataset.is; if(!is) return;
+  if(is === 'gun-geri'){ seciliGun = gunEkle(seciliGun,-1); return renderBugun(); }
+  if(is === 'gun-ileri'){ seciliGun = gunEkle(seciliGun,1); return renderBugun(); }
+  if(is === 'gun-bugun'){ seciliGun = bugun(); return renderBugun(); }
+  if(is === 'kalanlari-aktar' || is === 'kalanlari-gec'){
+    const kaynak = veri.gunler[b.dataset.gun]; const g = gun(seciliGun, true);
+    for(const x of kaynak.planlar) if((x.durum === 'bekliyor' || x.durum === 'yapilamadi') && !x.ileriAktarildi){
+      x.ileriAktarildi = true;
+      if(is === 'kalanlari-aktar') g.planlar.push({id:yeniId(), metin:x.metin, alan:x.alan, durum:'bekliyor', onemli:!!x.onemli, aktarildi:true});
+    }
+    kaydet(); renderBugun(); toast(is === 'kalanlari-aktar' ? 'İşler bu güne aktarıldı.' : 'Tamam, aktarılmadı.'); return;
+  }
+  const li = b.closest('li'); if(!li) return;
+  const g = gun(seciliGun, true), id = li.dataset.id;
+  if(is === 'sil'){
+    const ad = b.dataset.liste; const x = g[ad].find(y => y.id === id);
+    if(x && confirm('“' + x.metin + '” silinsin mi?')){ g[ad] = g[ad].filter(y => y.id !== id); kaydet(); renderBugun(); }
+    return;
+  }
+  const x = g.planlar.find(y => y.id === id); if(!x) return;
+  if(is === 'yildiz') x.onemli = !x.onemli;
+  if(is === 'durum'){ x.durum = x.durum === b.dataset.d ? 'bekliyor' : b.dataset.d; if(x.durum !== 'yapilamadi') delete x.sebep; }
+  if(is === 'yarina'){
+    const ert = gunEkle(seciliGun, 1), gy = gun(ert, true);
+    gy.planlar.push({id:yeniId(), metin:x.metin, alan:x.alan, durum:'bekliyor', onemli:!!x.onemli, aktarildi:true});
+    x.ileriAktarildi = true; toast(kisaTarih(ert) + ' gününe aktarıldı.');
+  }
+  kaydet(); renderBugun();
+});
+$('#s-bugun').addEventListener('change', e => {
+  if(e.target.id === 'tarih-sec' && e.target.value){ seciliGun = e.target.value; return renderBugun(); }
+  if(e.target.dataset.is === 'sebep'){
+    const g = gun(seciliGun, true), x = g.planlar.find(y => y.id === e.target.closest('li').dataset.id);
+    if(x){ x.sebep = e.target.value || undefined; kaydet(); }
+  }
+});
+$('#s-bugun').addEventListener('input', e => {
+  if(e.target.id === 'not' || e.target.id === 'ogrendim'){
+    const g = gun(seciliGun, true); g[e.target.id] = e.target.value;
+    clearTimeout(renderBugun.z); renderBugun.z = setTimeout(kaydet, 400);
+  }
+});
+
+/* ============ GEÇMİŞ ============ */
+let takvimAy = null, aramaMetni = '';
+function gunOrani(g){
+  const i = g.planlar.filter(x => !x.plandisi && x.durum !== 'bekliyor');
+  return i.length ? i.reduce((a,x)=>a+PUAN[x.durum],0)/i.length : null;
+}
+function oranRenk(o){ return o == null ? '#c9c1b0' : o >= .75 ? 'var(--yesil)' : o >= .45 ? 'var(--sari)' : 'var(--kirmizi)'; }
+function gunMetinleri(g){
+  return [...g.planlar.map(x=>x.metin), ...g.uzuntuler.map(x=>x.metin), ...g.mutluluklar.map(x=>x.metin), ...g.sukurler.map(x=>x.metin), g.ogrendim||'', g.not||''].join(' · ');
+}
+function renderGecmis(){
+  if(!takvimAy){ const d = new Date(); takvimAy = [d.getFullYear(), d.getMonth()]; }
+  const [y, m] = takvimAy, ilk = new Date(y, m, 1), gunSay = new Date(y, m+1, 0).getDate();
+  const bosluk = (ilk.getDay() + 6) % 7;
+  let hucre = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(x=>`<div class="bas">${x}</div>`).join('');
+  for(let i=0;i<bosluk;i++) hucre += '<button class="bosluk" tabindex="-1"></button>';
+  for(let d=1; d<=gunSay; d++){
+    const s = tarihStr(new Date(y, m, d)), g = veri.gunler[s];
+    const o = g ? gunOrani(g) : null;
+    hucre += `<button data-gun="${s}" class="${s===bugun()?'bugun':''}" title="${uzunTarih(s)}">${d}${g?`<span class="nokta" style="background:${oranRenk(o)}"></span>`:''}</button>`;
+  }
+  const q = normalMetin(aramaMetni);
+  let gunler = Object.keys(veri.gunler).sort().reverse();
+  if(q) gunler = gunler.filter(s => normalMetin(gunMetinleri(veri.gunler[s])).includes(q));
+  const vurgula = t => { const e = esc(t); if(!aramaMetni.trim()) return e; const r = new RegExp(aramaMetni.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi'); return e.replace(r, a => `<mark>${a}</mark>`); };
+  const satirlar = gunler.slice(0, 60).map(s => {
+    const g = veri.gunler[s], o = gunOrani(g);
+    const parca = [];
+    if(g.planlar.length) parca.push(`${g.planlar.filter(x=>!x.plandisi).length} plan`);
+    if(o != null) parca.push(`<span style="color:${oranRenk(o)};font-weight:600">${yuzde(o)}</span>`);
+    if(g.uzuntuler.length) parca.push(`${g.uzuntuler.length} üzüntü`);
+    if(g.mutluluklar.length) parca.push(`${g.mutluluklar.length} mutluluk`);
+    if(g.ruh) parca.push('Ruh hâli: ' + RUH[g.ruh]);
+    const onizleme = [...g.mutluluklar.map(x=>'☀ '+x.metin), ...g.uzuntuler.map(x=>'☁ '+x.metin)].slice(0,3).join('  ·  ') || (g.not||'').slice(0,120);
+    return `<div class="gun-satiri" data-gun="${s}"><b>${uzunTarih(s)}</b><span>${parca.join(' · ')}</span>${onizleme?`<div class="on-izleme">${vurgula(onizleme)}</div>`:''}</div>`;
+  }).join('');
+  $('#s-gecmis').innerHTML = `
+    <div class="iki">
+      <div class="kart">
+        <div class="tarih-cubuk" style="margin-bottom:8px"><button class="dugme" data-ay="-1">‹</button><h2 style="text-align:center;min-width:0">${AYLAR[m]} ${y}</h2><button class="dugme" data-ay="1">›</button></div>
+        <div class="takvim">${hucre}</div>
+        <div class="lejant"><span><i style="background:var(--yesil)"></i>%75 ve üstü</span><span><i style="background:var(--sari)"></i>%45–74</span><span><i style="background:var(--kirmizi)"></i>%45 altı</span><span><i style="background:#c9c1b0"></i>planı işaretlenmemiş</span></div>
+      </div>
+      <div class="kart">
+        <h2>Günlükte ara</h2>
+        <p class="alt">Bir kelime yazın; o kelimenin geçtiği bütün günler listelenir (ör. “annem”, “yürüyüş”).</p>
+        <input class="tek" id="arama" value="${esc(aramaMetni)}" placeholder="Ara…">
+        <p class="alt" style="margin-top:10px">${Object.keys(veri.gunler).length} gün yazılmış.${q?` Aramaya uyan: ${gunler.length} gün.`:''}</p>
+      </div>
+    </div>
+    <div class="kart"><h2>${q?'Arama sonuçları':'Son yazılan günler'}</h2><p class="alt">Bir güne tıklayınca o günün sayfası açılır.</p>${satirlar || '<div class="bos">Henüz kayıt yok.</div>'}</div>`;
+}
+$('#s-gecmis').addEventListener('click', e => {
+  const ay = e.target.closest('[data-ay]');
+  if(ay){ let [y,m] = takvimAy; m += +ay.dataset.ay; if(m<0){m=11;y--;} if(m>11){m=0;y++;} takvimAy=[y,m]; return renderGecmis(); }
+  const g = e.target.closest('[data-gun]');
+  if(g){ seciliGun = g.dataset.gun; sekmeAc('bugun'); }
+});
+$('#s-gecmis').addEventListener('input', e => {
+  if(e.target.id !== 'arama') return;
+  aramaMetni = e.target.value; const pos = e.target.selectionStart;
+  renderGecmis(); const a = $('#arama'); a.focus(); a.setSelectionRange(pos, pos);
+});
+
+/* ============ RAPOR MOTORU ============ */
+function kelimeler(metin){
+  return metin.toLocaleLowerCase('tr').replace(/[^a-zçğıöşüâîû\s]/g,' ').split(/\s+/).filter(w => w.length >= 3 && !DURAK.has(w));
+}
+// Türkçe için "ilk 5 harf" kök yaklaşımı: annem, anneme, annemle → "annem"
+function ortakKelimeler(metinler, sinir=12){
+  const m = new Map();
+  for(const t of metinler){
+    const goruldu = new Set();
+    for(const w of kelimeler(t)){
+      const k = w.slice(0,5); if(goruldu.has(k)) continue; goruldu.add(k);
+      let e = m.get(k); if(!e){ e = {n:0, bicim:new Map()}; m.set(k,e); }
+      e.n++; e.bicim.set(w, (e.bicim.get(w)||0)+1);
+    }
+  }
+  return [...m.values()].filter(e => e.n >= 2)
+    .map(e => ({kelime:[...e.bicim.entries()].sort((a,b)=>b[1]-a[1] || a[0].length-b[0].length)[0][0], n:e.n}))
+    .sort((a,b) => b.n-a.n).slice(0, sinir);
+}
+function say(dizi, f){ const m = {}; for(const x of dizi){ const k = f(x); m[k] = (m[k]||0)+1; } return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
+
+function analiz(bas, son){
+  const gunler = Object.keys(veri.gunler).filter(s => s >= bas && s <= son).sort();
+  const r = {bas, son, donemGun: gunFarki(bas, son)+1, yazilanGun: gunler.length, gunler};
+  const planlar = [], uzuntu = [], mutluluk = [], sukur = [], ogrenme = [];
+  const gunVerisi = [];
+  for(const s of gunler){
+    const g = gun(s), hg = strTarih(s).getDay();
+    for(const x of g.planlar) planlar.push({...x, gun:s, hg});
+    for(const x of g.uzuntuler) uzuntu.push({...x, gun:s});
+    for(const x of g.mutluluklar) mutluluk.push({...x, gun:s});
+    for(const x of g.sukurler) sukur.push({...x, gun:s});
+    if((g.ogrendim||'').trim()) ogrenme.push({metin:g.ogrendim.trim(), gun:s});
+    const pl = g.planlar.filter(x=>!x.plandisi);
+    gunVerisi.push({s, hg, ruh:g.ruh, enerji:g.enerji, oran:gunOrani(g), planSay:pl.length, uz:g.uzuntuler, mu:g.mutluluklar});
+  }
+  const planli = planlar.filter(x => !x.plandisi);
+  const isaretli = planli.filter(x => x.durum !== 'bekliyor');
+  const toplamPuan = a => a.reduce((t,x)=>t+PUAN[x.durum],0);
+  const oranOf = a => a.length ? toplamPuan(a)/a.length : null;
+  r.planSay = planli.length; r.isaretliSay = isaretli.length; r.isaretsiz = planli.length - isaretli.length;
+  r.yapildi = isaretli.filter(x=>x.durum==='yapildi').length;
+  r.kismen = isaretli.filter(x=>x.durum==='kismen').length;
+  r.yapilamadi = isaretli.filter(x=>x.durum==='yapilamadi').length;
+  r.oran = oranOf(isaretli);
+  r.plandisi = planlar.filter(x=>x.plandisi).length;
+  r.gunlukPlanOrt = ort(gunVerisi.filter(d=>d.planSay).map(d=>d.planSay));
+
+  // alanlara göre
+  r.alanlar = ALANLAR.map(a => { const l = isaretli.filter(x=>x.alan===a); return {ad:a, n:l.length, oran:oranOf(l), plan:planli.filter(x=>x.alan===a).length}; }).filter(x=>x.plan>0).sort((a,b)=>b.plan-a.plan);
+  // haftanın günleri (Pzt başta)
+  r.haftaGunleri = [1,2,3,4,5,6,0].map(h => { const l = isaretli.filter(x=>x.hg===h); const rr = gunVerisi.filter(d=>d.hg===h && d.ruh).map(d=>d.ruh); return {ad:GUNLER[h], n:l.length, oran:oranOf(l), ruh:ort(rr)}; });
+  // önemli işler
+  const onemli = isaretli.filter(x=>x.onemli), normal = isaretli.filter(x=>!x.onemli);
+  r.onemli = {n:onemli.length, oran:oranOf(onemli)}; r.normal = {n:normal.length, oran:oranOf(normal)};
+  // plan sayısının etkisi
+  const pg = gunVerisi.filter(d => d.oran != null && d.planSay > 0);
+  if(pg.length >= 6){
+    const sirali = pg.map(d=>d.planSay).sort((a,b)=>a-b), med = sirali[Math.floor(sirali.length/2)];
+    const az = pg.filter(d=>d.planSay < med), cok = pg.filter(d=>d.planSay >= med);
+    if(az.length >= 2 && cok.length >= 2) r.planEtkisi = {sinir:med, az:ort(az.map(d=>d.oran)), cok:ort(cok.map(d=>d.oran)), azN:az.length, cokN:cok.length};
+  }
+  // sebepler
+  r.sebepler = say(isaretli.filter(x=>x.durum==='yapilamadi'), x => x.sebep || 'Belirtilmedi');
+  // tekrar eden işler
+  const grup = new Map();
+  for(const x of planli){ const k = normalMetin(x.metin); if(!k) continue; let e = grup.get(k); if(!e){ e = {metin:x.metin, alan:x.alan, n:0, yap:0, yapama:0, puan:0, isr:0, gunler:new Set()}; grup.set(k,e); } e.gunler.add(x.gun); e.n++; if(x.durum!=='bekliyor'){ e.isr++; e.puan+=PUAN[x.durum]; } if(x.durum==='yapildi') e.yap++; if(x.durum==='yapilamadi') e.yapama++; }
+  const gruplar = [...grup.values()].map(e => ({...e, oran: e.isr ? e.puan/e.isr : null, gunSay:e.gunler.size}));
+  r.ertelenenler = gruplar.filter(e => e.yapama >= 2 && e.oran != null && e.oran < .6).sort((a,b)=>b.yapama-a.yapama || a.oran-b.oran).slice(0,8);
+  r.istikrarli = gruplar.filter(e => e.yap >= 3 && e.oran >= .75).sort((a,b)=>b.yap-a.yap).slice(0,8);
+  // üzüntü & mutluluk
+  const temalar = (l) => say(l, x=>x.alan||'Diğer').map(([ad,n]) => ({ad, n, ornek: l.filter(x=>(x.alan||'Diğer')===ad).slice(-3).reverse().map(x=>x.metin)}));
+  r.uzSay = uzuntu.length; r.muSay = mutluluk.length; r.sukSay = sukur.length;
+  r.uzTema = temalar(uzuntu); r.muTema = temalar(mutluluk);
+  r.uzKelime = ortakKelimeler(uzuntu.map(x=>x.metin)); r.muKelime = ortakKelimeler(mutluluk.map(x=>x.metin));
+  r.sukKelime = ortakKelimeler(sukur.map(x=>x.metin), 10);
+  r.uzGun = gunVerisi.filter(d=>d.uz.length).length; r.muGun = gunVerisi.filter(d=>d.mu.length).length;
+  // tekrarlayan aynı cümleler
+  r.uzTekrar = say(uzuntu, x=>normalMetin(x.metin)).filter(x=>x[1]>=2).slice(0,5).map(([k,n]) => ({metin:uzuntu.find(x=>normalMetin(x.metin)===k).metin, n}));
+  r.muTekrar = say(mutluluk, x=>normalMetin(x.metin)).filter(x=>x[1]>=2).slice(0,5).map(([k,n]) => ({metin:mutluluk.find(x=>normalMetin(x.metin)===k).metin, n}));
+  r.ogrenme = ogrenme;
+  // ruh hâli
+  const ruhlu = gunVerisi.filter(d=>d.ruh);
+  r.ruhOrt = ort(ruhlu.map(d=>d.ruh)); r.enerjiOrt = ort(gunVerisi.filter(d=>d.enerji).map(d=>d.enerji)); r.ruhGun = ruhlu.length;
+  const yuksek = ruhlu.filter(d=>d.oran!=null && d.oran>=.75), dusuk = ruhlu.filter(d=>d.oran!=null && d.oran<.5);
+  if(yuksek.length>=2 && dusuk.length>=2) r.ruhOran = {yuksek:ort(yuksek.map(d=>d.ruh)), dusuk:ort(dusuk.map(d=>d.ruh)), yN:yuksek.length, dN:dusuk.length};
+  // hangi mutluluk/üzüntü konusu olan günler ruh hâlini nasıl etkiliyor
+  r.muRuh = ALANLAR.map(a => { const l = ruhlu.filter(d=>d.mu.some(x=>x.alan===a)); return {ad:a, n:l.length, ruh:ort(l.map(d=>d.ruh))}; }).filter(x=>x.n>=3).sort((a,b)=>b.ruh-a.ruh);
+  r.uzRuh = ALANLAR.map(a => { const l = ruhlu.filter(d=>d.uz.some(x=>x.alan===a)); return {ad:a, n:l.length, ruh:ort(l.map(d=>d.ruh))}; }).filter(x=>x.n>=3).sort((a,b)=>a.ruh-b.ruh);
+  const enerjili = gunVerisi.filter(d=>d.enerji && d.oran!=null);
+  const eY = enerjili.filter(d=>d.enerji>=4), eD = enerjili.filter(d=>d.enerji<=2);
+  if(eY.length>=2 && eD.length>=2) r.enerjiOran = {yuksek:ort(eY.map(d=>d.oran)), dusuk:ort(eD.map(d=>d.oran))};
+  // en iyi / en zor günler
+  r.enIyiGunler = ruhlu.filter(d=>d.ruh>=5 || (d.ruh>=4 && d.mu.length>=2)).slice(-5).reverse();
+  r.enZorGunler = ruhlu.filter(d=>d.ruh<=2).slice(-5).reverse();
+  // haftalık seyir (Pazartesi başlangıçlı)
+  const hafta = new Map();
+  for(const d of gunVerisi){ const dt = strTarih(d.s); dt.setDate(dt.getDate() - ((dt.getDay()+6)%7)); const k = tarihStr(dt); let e = hafta.get(k); if(!e){ e = {bas:k, oranlar:[], ruh:[], puan:0, n:0}; hafta.set(k,e); } if(d.ruh) e.ruh.push(d.ruh); }
+  for(const x of isaretli){ const dt = strTarih(x.gun); dt.setDate(dt.getDate() - ((dt.getDay()+6)%7)); const e = hafta.get(tarihStr(dt)); e.puan += PUAN[x.durum]; e.n++; }
+  r.haftalar = [...hafta.values()].sort((a,b)=>a.bas<b.bas?-1:1).map(e => ({bas:e.bas, oran:e.n?e.puan/e.n:null, ruh:ort(e.ruh)}));
+  return r;
+}
+
+/* ============ YORUM ÜRETİCİ ============ */
+function yorumUret(r, onceki){
+  const Y = [];
+  if(r.yazilanGun === 0){ return [{baslik:'Henüz veri yok', p:['Bu dönemde günlük yazılmamış. Birkaç gün yazdıktan sonra burada kendinizle ilgili gözlemler belirmeye başlayacak.']}]; }
+  const az = r.yazilanGun < 5;
+  // Süreklilik
+  {
+    const p = [];
+    const sur = r.yazilanGun / r.donemGun;
+    p.push(`Bu ${r.donemGun} günlük dönemin <b>${r.yazilanGun}</b> gününde günlük yazmışsınız (${yuzde(sur)}).` + (sur>=.8?' Bu, düzenli bir öz değerlendirme alışkanlığının oturduğunu gösteriyor.': sur>=.5?' Yazdığınız gün sayısı arttıkça aşağıdaki tespitler daha güvenilir hâle gelecek.':' Seyrek yazılan dönemlerde tablo eksik kalabilir; aşağıdaki yorumları bu sınırla birlikte okuyun.'));
+    if(az) p.push('Veri henüz az olduğu için yorumlar ilk izlenim niteliğindedir; en az iki hafta yazdıktan sonra örüntüler belirginleşir.');
+    Y.push({baslik:'Günlük alışkanlığınız', p});
+  }
+  // Planlama
+  if(r.isaretliSay){
+    const p = [], o = r.oran;
+    p.push(`Bu dönemde <b>${r.planSay}</b> iş planlamış, işaretlediklerinizin <b>${yuzde(o)}</b> kadarını gerçekleştirmişsiniz (tam: ${r.yapildi}, kısmen: ${r.kismen}, yapılamayan: ${r.yapilamadi}).`);
+    if(o >= .85) p.push('Planlarınızın çok büyük kısmını yapıyorsunuz. Bu güçlü bir irade göstergesi; ama oran sürekli bu kadar yüksekse planlarınızı belki de kapasitenizin biraz altında tutuyorsunuz. Arada bir sizi zorlayacak bir hedef eklemeyi düşünebilirsiniz.');
+    else if(o >= .65) p.push('Planlarınızla yaptıklarınız arasında sağlıklı bir denge var. Çoğu insan için %65–85 arası, hem zorlayan hem de gerçekçi bir planlamanın işaretidir.');
+    else if(o >= .45) p.push('Planlarınızın yaklaşık yarısı gerçekleşiyor. Bu genellikle ya günlük listenin kapasiteden uzun olduğuna ya da işlerin büyük ve belirsiz yazıldığına işaret eder.');
+    else p.push('Planladıklarınızın çoğu gerçekleşmiyor. Bu bir irade eksikliğinden çok, listenin gerçekçi olmamasından kaynaklanıyor olabilir. Bir süre günde yalnızca 3 iş yazıp oranın nasıl değiştiğini görmek öğretici olur.');
+    if(onceki && onceki.oran != null){
+      const f = o - onceki.oran;
+      if(Math.abs(f) >= .08) p.push(`Bir önceki aynı uzunluktaki döneme göre gerçekleşme oranınız <b>${f>0?'yükseldi':'düştü'}</b> (${yuzde(onceki.oran)} → ${yuzde(o)}).`);
+      else p.push(`Bir önceki döneme göre gerçekleşme oranınız hemen hemen aynı kaldı (${yuzde(onceki.oran)} → ${yuzde(o)}).`);
+    }
+    const al = r.alanlar.filter(a => a.n >= 3 && a.oran != null);
+    if(al.length >= 2){
+      const s = [...al].sort((a,b)=>b.oran-a.oran), en = s[0], zayif = s[s.length-1];
+      if(en.oran - zayif.oran >= .15) p.push(`En kolay gerçekleştirdiğiniz alan <b>${en.ad}</b> (${yuzde(en.oran)}), en çok zorlandığınız alan <b>${zayif.ad}</b> (${yuzde(zayif.oran)}). ${zayif.ad} alanındaki işler size ya daha az önemli geliyor ya da daha fazla güç istiyor; hangisi olduğunu kendinize sormaya değer.`);
+      const enCok = r.alanlar[0]; if(enCok) p.push(`Planlarınızın en çok yoğunlaştığı alan <b>${enCok.ad}</b> (${enCok.plan} plan). Zamanınızın nereye aktığını bu tablo açıkça gösteriyor.`);
+    }
+    const hg = r.haftaGunleri.filter(h => h.n >= 4 && h.oran != null);
+    if(hg.length >= 3){
+      const s = [...hg].sort((a,b)=>b.oran-a.oran);
+      if(s[0].oran - s[s.length-1].oran >= .15) p.push(`Haftanın günleri arasında belirgin fark var: en verimli gününüz <b>${s[0].ad}</b> (${yuzde(s[0].oran)}), en zorlandığınız gün <b>${s[s.length-1].ad}</b> (${yuzde(s[s.length-1].oran)}). ${s[s.length-1].ad} günleri için daha hafif bir liste yazmak düşünülebilir.`);
+    }
+    if(r.planEtkisi){
+      const e = r.planEtkisi;
+      if(e.az - e.cok >= .1) p.push(`Önemli bir örüntü: <b>${e.sinir} ve daha fazla</b> iş yazdığınız günlerde gerçekleşme oranınız ${yuzde(e.cok)}, daha az iş yazdığınız günlerde ${yuzde(e.az)}. Yani listeniz uzadıkça yapabildiğiniz oran düşüyor; günlük plan sayınızın ideal sınırı ${Math.max(2, e.sinir-1)} civarında görünüyor.`);
+      else if(e.cok - e.az >= .1) p.push(`İlginç bir örüntü: kalabalık plan yaptığınız günlerde (${yuzde(e.cok)}) az plan yaptığınız günlere göre (${yuzde(e.az)}) daha başarılısınız. Dolu günler sizi harekete geçiriyor olabilir.`);
+    }
+    if(r.onemli.n >= 3 && r.normal.n >= 3){
+      if(r.onemli.oran >= r.normal.oran + .05) p.push(`★ ile işaretlediğiniz önemli işleri (${yuzde(r.onemli.oran)}) diğerlerinden (${yuzde(r.normal.oran)}) daha yüksek oranda yapıyorsunuz: öncelik vermeyi biliyorsunuz.`);
+      else if(r.onemli.oran < r.normal.oran - .05) p.push(`Dikkat çekici: ★ ile işaretlediğiniz önemli işler (${yuzde(r.onemli.oran)}) sıradan işlerden (${yuzde(r.normal.oran)}) daha az yapılıyor. Önemli işler çoğu zaman büyük ve ürkütücüdür; bunları günün ilk saatlerine almak ya da küçük parçalara bölmek işe yarayabilir.`);
+    }
+    if(r.plandisi >= 3) p.push(`Ayrıca planda olmadığı hâlde <b>${r.plandisi}</b> iş yapmışsınız. Gün içinde ortaya çıkan işlere zaman ayırdığınızı, yani gününüzün yalnızca listeden ibaret olmadığını gösteriyor.`);
+    if(r.isaretsiz >= 3) p.push(`${r.isaretsiz} plan hiç işaretlenmemiş. Akşamları kısa bir “gün muhasebesi” yapıp her maddeyi işaretlemek tabloyu daha doğru hâle getirir.`);
+    Y.push({baslik:'Ne planlıyorum, ne yapabiliyorum?', p});
+  }
+  // Engeller
+  if(r.yapilamadi){
+    const p = [], bilinen = r.sebepler.filter(([s])=>s!=='Belirtilmedi'), top = bilinen.reduce((a,[,n])=>a+n,0);
+    if(bilinen.length){
+      const [s1,n1] = bilinen[0];
+      p.push(`Yapamadığınız işlerde en sık gösterdiğiniz sebep <b>“${s1}”</b> (${n1} kez${top?', '+yuzde(n1/top):''}).` + (bilinen[1] ? ` Onu “${bilinen[1][0]}” (${bilinen[1][1]} kez) izliyor.` : ''));
+      p.push(SEBEP_ONERI[s1] || '');
+      if(bilinen[1] && bilinen[1][1] >= 3 && SEBEP_ONERI[bilinen[1][0]]) p.push(SEBEP_ONERI[bilinen[1][0]]);
+      const ic = bilinen.filter(([s])=>['Unuttum','İçimden gelmedi','Plan çok büyüktü','Vazgeçtim / gereksizdi'].includes(s)).reduce((a,[,n])=>a+n,0);
+      const dis = bilinen.filter(([s])=>['Beklenmedik iş çıktı','Başkasına bağlıydı','Yorgundum / rahatsızdım'].includes(s)).reduce((a,[,n])=>a+n,0);
+      if(top >= 5){
+        if(ic > dis*1.5) p.push('Engellerin çoğu sizin kontrolünüzde olan türden (unutmak, isteksizlik, planın büyüklüğü). Bu aslında iyi haber: küçük alışkanlık değişiklikleriyle oran belirgin şekilde artabilir.');
+        else if(dis > ic*1.5) p.push('Engellerin çoğu dışarıdan gelen türden (beklenmedik işler, başkalarına bağlılık, yorgunluk). Kendinize karşı daha şefkatli olmanızı, planlarınızda bu tür durumlar için pay bırakmanızı öneririm.');
+      }
+    }
+    const bel = r.sebepler.find(([s])=>s==='Belirtilmedi');
+    if(bel && bel[1] >= 3) p.push(`${bel[1]} yapılamayan işte sebep seçilmemiş. Sebep seçmek, zamanla sizi en çok neyin durdurduğunu görmenin en kısa yoludur.`);
+    if(r.ertelenenler.length){
+      p.push('Sürekli ertelediğiniz işler:');
+      p.push('<ul>' + r.ertelenenler.slice(0,5).map(e=>`<li><b>${esc(e.metin)}</b> — ${e.n} kez planlandı, ${e.yapama} kez yapılamadı</li>`).join('') + '</ul>');
+      p.push('Defalarca ertelenen bir iş genellikle üç şeyden birine işaret eder: ya çok büyüktür (parçalanmalı), ya ne zaman yapılacağı belli değildir (saate bağlanmalı) ya da aslında sizin için öncelik değildir (listeden çıkarılmalı ya da gönül rahatlığıyla ertelenmeli).');
+    }
+    if(r.istikrarli.length) p.push(`İstikrarla sürdürdüğünüz işler de var: ${r.istikrarli.slice(0,4).map(e=>`<b>${esc(e.metin)}</b> (${e.yap} kez)`).join(', ')}. Bunlar artık alışkanlık hâline gelmiş görünüyor; bu güç, ertelenen işlere de taşınabilir.`);
+    Y.push({baslik:'Beni durduran engeller', p});
+  }
+  // Üzüntüler
+  if(r.uzSay){
+    const p = [];
+    p.push(`Bu dönemde <b>${r.uzSay}</b> üzüntü kaydetmişsiniz; üzüntü yazdığınız gün sayısı ${r.uzGun}.`);
+    const t = r.uzTema;
+    if(t.length){
+      p.push(`Sizi en çok üzen konu <b>${t[0].ad}</b> (${t[0].n} kez, ${yuzde(t[0].n/r.uzSay)}).` + (t[1] ? ` Ardından <b>${t[1].ad}</b> (${t[1].n}) ve ${t[2]?`<b>${t[2].ad}</b> (${t[2].n})`:'diğerleri'} geliyor.` : ''));
+      const tema = {
+        'Kendim':'“Kendim” başlıklı üzüntülerin öne çıkması, çoğu zaman kendinize karşı yüksek beklentilere ve iç eleştiriye işaret eder. Kendinize bir dostunuza davrandığınız gibi davranmak bu yükü hafifletebilir.',
+        'İş':'İşle ilgili üzüntülerin baskın olması, iş hayatının duygusal yükünüzün büyük kısmını taşıdığını gösteriyor. İş ile ev arasında net bir sınır çizmek ve iş dışı dinlenme alanları oluşturmak önemli.',
+        'Aile':'Üzüntülerinizin önemli kısmı aileyle ilgili. Aile hem en büyük sevinç hem de en derin hüzün kaynağıdır; burada yaşanan kırgınlıkları biriktirmeden konuşmak iyi gelebilir.',
+        'İnsan ilişkileri':'İnsan ilişkileri sizi sık sık üzüyor. Hassas ve ilişkilere değer veren biri olduğunuzun işareti olabilir; kimin sizi beslediğini, kimin yorduğunu fark etmek önemli.',
+        'Sağlık / Spor':'Sağlıkla ilgili üzüntüler öne çıkıyor. Bedenin yorgunluğu ruhu da etkiler; uyku, hareket ve beslenmeye küçük de olsa düzenli zaman ayırmak bu tabloyu değiştirebilir.',
+        'Para':'Maddi kaygılar üzüntülerinizde önemli yer tutuyor. Kontrol edebildiğiniz küçük adımları (bütçe, öncelik listesi) yazmak kaygıyı somutlaştırarak hafifletebilir.',
+        'İbadet / Maneviyat':'Manevi konulardaki eksiklik hissi sizi üzüyor. Bu hassasiyet kıymetlidir; büyük hedefler yerine her gün devam ettirilebilecek küçük ve sürekli adımlar daha kalıcı huzur verir.',
+        'Ev işleri':'Ev işleri sizi sık sık üzüyor ya da yoruyor. İşleri haftaya yaymak ya da paylaşmak düşünülebilir.',
+        'Okuma / Öğrenme':'Öğrenme ve okumayla ilgili hayal kırıklıkları öne çıkıyor; muhtemelen bu alana daha çok zaman ayırmak istiyorsunuz ama günün koşturmacası buna izin vermiyor.'
+      }[t[0].ad];
+      if(tema && t[0].n >= 2) p.push(tema);
+    }
+    if(r.uzKelime.length >= 3) p.push(`Üzüntülerinizde en sık geçen kelimeler: ${r.uzKelime.slice(0,6).map(k=>`<b>${esc(k.kelime)}</b>`).join(', ')}. Bu kelimeler ortak üzüntü kaynaklarınızı ele veriyor.`);
+    if(r.uzTekrar.length) p.push(`Neredeyse aynı cümleyle birden fazla kez yazdığınız üzüntüler var: ${r.uzTekrar.map(x=>`“${esc(x.metin)}” (${x.n} kez)`).join('; ')}. Tekrarlayan bir üzüntü, çözüm bekleyen bir duruma işaret edebilir.`);
+    if(r.uzRuh.length) p.push(`<b>${r.uzRuh[0].ad}</b> konusunda üzüntü yaşadığınız günlerde ruh hâliniz ortalama ${bir(r.uzRuh[0].ruh)}/5'e iniyor; bu konu sizi en derinden etkileyen konu gibi görünüyor.`);
+    Y.push({baslik:'Beni neler üzüyor?', p});
+  }
+  // Mutluluklar
+  if(r.muSay){
+    const p = [];
+    p.push(`Bu dönemde <b>${r.muSay}</b> mutluluk kaydetmişsiniz; mutluluk yazdığınız gün sayısı ${r.muGun}.` + (r.uzSay ? ` Mutluluklarınızın üzüntülerinize oranı ${bir(r.muSay/Math.max(1,r.uzSay))}.` : ''));
+    if(r.uzSay && r.muSay < r.uzSay) p.push('Üzüntüleriniz mutluluklarınızdan daha sık yazılmış. Bu, gerçekten zor bir dönem geçirdiğinizi gösterebileceği gibi, insan zihninin üzücü şeyleri daha kolay fark etme eğiliminden de kaynaklanabilir. Akşamları en az bir güzel şeyi bilinçli olarak aramak dengeyi değiştirir.');
+    const t = r.muTema;
+    if(t.length){
+      p.push(`Sizi en çok mutlu eden konu <b>${t[0].ad}</b> (${t[0].n} kez, ${yuzde(t[0].n/r.muSay)}).` + (t[1] ? ` Ardından <b>${t[1].ad}</b> (${t[1].n})${t[2]?` ve <b>${t[2].ad}</b> (${t[2].n})`:''} geliyor.` : ''));
+      p.push('Mutluluk kaynaklarınızı bilmek, zor günlerde bilinçli olarak bunlara yönelebilmek demektir. Yukarıdaki konulara haftalık planınızda mutlaka yer açmanızı öneririm.');
+    }
+    if(r.muKelime.length >= 3) p.push(`Mutluluklarınızda en sık geçen kelimeler: ${r.muKelime.slice(0,6).map(k=>`<b>${esc(k.kelime)}</b>`).join(', ')}.`);
+    if(r.muRuh.length) p.push(`<b>${r.muRuh[0].ad}</b> kaynaklı bir mutluluk yaşadığınız günlerde ruh hâliniz ortalama ${bir(r.muRuh[0].ruh)}/5 oluyor${r.ruhOrt?` (genel ortalamanız ${bir(r.ruhOrt)})`:''}. Gününüzü en çok bu konu aydınlatıyor.`);
+    const ortak = r.uzTema.map(x=>x.ad).filter(a => r.muTema.slice(0,3).some(m=>m.ad===a) && r.uzTema.slice(0,3).some(u=>u.ad===a));
+    if(ortak.length) p.push(`<b>${ortak.join(' ve ')}</b> hem en çok sevindiğiniz hem de en çok üzüldüğünüz konular arasında. Bu, o alanın hayatınızda ne kadar merkezî olduğunu gösteriyor: orada olan her şey sizi derinden etkiliyor.`);
+    Y.push({baslik:'Beni neler mutlu ediyor?', p});
+  }
+  // Ruh hâli ilişkileri
+  if(r.ruhGun >= 3){
+    const p = [];
+    p.push(`Ruh hâlinizi işaretlediğiniz ${r.ruhGun} günün ortalaması <b>${bir(r.ruhOrt)}/5</b>` + (r.enerjiOrt?`, enerji ortalamanız <b>${bir(r.enerjiOrt)}/5</b>.`:'.'));
+    if(r.ruhOran){
+      const f = r.ruhOran.yuksek - r.ruhOran.dusuk;
+      if(f >= .4) p.push(`Planlarınızı büyük ölçüde yaptığınız günlerde ruh hâliniz ${bir(r.ruhOran.yuksek)}, yapamadığınız günlerde ${bir(r.ruhOran.dusuk)}. Yani yapabildiğinizi hissetmek iç huzurunuzu doğrudan etkiliyor. Bu yüzden gerçekçi plan yapmak sizin için yalnızca verim değil, aynı zamanda gönül rahatlığı meselesi.`);
+      else p.push(`Planlarınızı yapıp yapamamanız ruh hâlinizi belirgin şekilde değiştirmiyor (${bir(r.ruhOran.yuksek)} ve ${bir(r.ruhOran.dusuk)}). Huzurunuzun daha çok başka kaynaklardan (insanlar, olaylar, manevi hâl) beslendiği anlaşılıyor.`);
+    }
+    if(r.enerjiOran && r.enerjiOran.yuksek - r.enerjiOran.dusuk >= .15) p.push(`Enerjinizin yüksek olduğu günlerde planlarınızın ${yuzde(r.enerjiOran.yuksek)} kadarını, düşük olduğu günlerde ${yuzde(r.enerjiOran.dusuk)} kadarını yapıyorsunuz. Enerjinizi koruyan alışkanlıklar (uyku, hareket, dinlenme) dolaylı olarak bütün planlarınızı destekliyor.`);
+    const hr = r.haftaGunleri.filter(h=>h.ruh!=null);
+    if(hr.length >= 4){ const s = [...hr].sort((a,b)=>b.ruh-a.ruh); if(s[0].ruh - s[s.length-1].ruh >= .6) p.push(`Kendinizi en iyi hissettiğiniz gün <b>${s[0].ad}</b> (${bir(s[0].ruh)}), en zor hissettiğiniz gün <b>${s[s.length-1].ad}</b> (${bir(s[s.length-1].ruh)}).`); }
+    Y.push({baslik:'Ruh hâlim ve günlerim', p});
+  }
+  if(r.sukSay){
+    const p = [`Bu dönemde <b>${r.sukSay}</b> nimeti şükürle kaydetmişsiniz.` + (r.sukKelime.length>=2 ? ` En sık andıklarınız: ${r.sukKelime.slice(0,5).map(k=>`<b>${esc(k.kelime)}</b>`).join(', ')}.` : '') + ' Şükrü yazıya dökmek, sahip olunanı fark etme alışkanlığını güçlendirir; zor günlerde bu listeye dönüp bakmak iyi gelir.'];
+    Y.push({baslik:'Şükür defterim', p});
+  }
+  // Öneriler
+  {
+    const o = [];
+    if(r.planEtkisi && r.planEtkisi.az - r.planEtkisi.cok >= .1) o.push(`Günlük plan sayınızı ${Math.max(2, r.planEtkisi.sinir-1)} ile sınırlamayı bir hafta deneyin.`);
+    if(r.ertelenenler.length) o.push(`“${esc(r.ertelenenler[0].metin)}” işini ya en küçük ilk adımına indirin ya da bilinçli olarak listeden çıkarın.`);
+    const bilinen = r.sebepler.filter(([s])=>s!=='Belirtilmedi');
+    if(bilinen.length && bilinen[0][0]==='Unuttum') o.push('Öğle saatinde planınıza bir kez bakmayı alışkanlık hâline getirin.');
+    if(bilinen.length && bilinen[0][0]==='Zaman yetmedi') o.push('Her işin yanına tahmini süresini yazın; toplam süre gününüze sığıyor mu kontrol edin.');
+    if(r.muTema.length) o.push(`Sizi en çok mutlu eden <b>${r.muTema[0].ad}</b> alanına haftada en az birkaç kez bilinçli olarak zaman ayırın.`);
+    if(r.uzTema.length && r.uzTema[0].n >= 3) o.push(`<b>${r.uzTema[0].ad}</b> konusundaki üzüntüler için kontrol edebileceğiniz tek bir küçük adımı belirleyip plana ekleyin.`);
+    const zayif = r.alanlar.filter(a=>a.n>=3 && a.oran!=null).sort((a,b)=>a.oran-b.oran)[0];
+    if(zayif && zayif.oran < .5) o.push(`<b>${zayif.ad}</b> alanındaki işleri günün en verimli saatine yerleştirmeyi deneyin.`);
+    if(r.yazilanGun / r.donemGun < .6) o.push('Günlüğü her akşam aynı saatte (ör. yatsıdan sonra) 5 dakikalık bir muhasebe olarak yazmayı deneyin.');
+    if(o.length) Y.push({baslik:'Önümüzdeki dönem için öneriler', p:['<ul>' + o.slice(0,6).map(x=>`<li>${x}</li>`).join('') + '</ul>']});
+  }
+  return Y;
+}
+
+/* ============ RAPOR GÖRÜNÜMÜ ============ */
+let raporDonem = 7, ozelBas = '', ozelSon = '', sonRapor = null, sonYorum = null;
+function donemAraligi(){
+  const son = bugun();
+  if(raporDonem === 'ozel' && ozelBas && ozelSon) return ozelBas <= ozelSon ? [ozelBas, ozelSon] : [ozelSon, ozelBas];
+  if(raporDonem === 'tum'){ const k = Object.keys(veri.gunler).sort(); return [k[0] || son, son > (k[k.length-1]||son) ? son : k[k.length-1]]; }
+  const n = raporDonem === 'ozel' ? 30 : raporDonem;
+  return [gunEkle(son, -(n-1)), son];
+}
+const cubuk = (ad, deger, sag, sinif='') => `<div class="cubuk"><span>${esc(ad)}</span><div class="iz"><i class="${sinif}" style="width:${Math.max(0,Math.min(100,deger*100))}%"></i></div><b>${sag}</b></div>`;
+function renderRapor(){
+  const [bas, son] = donemAraligi();
+  const r = analiz(bas, son);
+  const oBas = gunEkle(bas, -r.donemGun), oSon = gunEkle(bas, -1);
+  const oncekiGun = Object.keys(veri.gunler).filter(s=>s>=oBas && s<=oSon).length;
+  const onceki = oncekiGun >= Math.max(3, Math.ceil(r.donemGun*.3)) ? analiz(oBas, oSon) : null;
+  const Y = yorumUret(r, onceki);
+  sonRapor = r; sonYorum = Y;
+  const dbtn = (v, et) => `<button data-donem="${v}" class="${raporDonem===v?'secili':''}">${et}</button>`;
+  const maxTema = l => Math.max(1, ...l.map(x=>x.n));
+  const temaBlok = (l, sinif) => l.length ? `<div class="cubuklar">${l.map(t=>cubuk(t.ad, t.n/maxTema(l), t.n+' kez', sinif)).join('')}</div>` : '<div class="bos">Kayıt yok.</div>';
+  const ornekler = l => l.slice(0,4).map(t=>`<p style="margin:8px 0 0"><b>${esc(t.ad)}</b></p><ul class="ornekler">${t.ornek.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`).join('');
+  const kelime = l => l.length ? `<div class="kelime-bulut">${l.map(k=>`<span>${esc(k.kelime)}<b>×${k.n}</b></span>`).join('')}</div>` : '<div class="bos">Ortak kelime bulmak için daha fazla kayıt gerekiyor.</div>';
+
+  let html = `
+  <div class="kart yazdirma">
+    <h2>Raporlar ve Yorum</h2>
+    <p class="alt">Bir dönem seçin. Rapor, o dönemde yazdığınız her şeyi bir araya getirip sizin için yorumlar.</p>
+    <div class="donemler">
+      ${dbtn(7,'Son 1 hafta')}${dbtn(30,'Son 1 ay')}${dbtn(60,'Son 2 ay')}${dbtn(90,'Son 3 ay')}${dbtn(180,'Son 6 ay')}${dbtn('tum','Tümü')}${dbtn('ozel','Özel aralık')}
+      ${raporDonem==='ozel'?`<input type="date" id="ozel-bas" value="${ozelBas}"> – <input type="date" id="ozel-son" value="${ozelSon}">`:''}
+    </div>
+    <div class="arac-cubuk">
+      <button class="dugme" data-is="yazdir">Yazdır / PDF olarak kaydet</button>
+      <button class="dugme" data-is="yorum-kopyala">Yorumu kopyala</button>
+      <button class="dugme" data-is="derin-kopyala" title="Günlük metinlerinizi içerir">Daha derin yorum için metni kopyala</button>
+    </div>
+  </div>
+  <div class="rapor-baslik-yazdir"><h1>Gün Muhasebem — Dönem Raporu</h1><p>${uzunTarih(bas)} – ${uzunTarih(son)}</p></div>
+  <div class="kart">
+    <h2>${kisaTarih(bas)} ${strTarih(bas).getFullYear()} – ${kisaTarih(son)} ${strTarih(son).getFullYear()} · Özet</h2>
+    <p class="alt">${r.donemGun} günlük dönem</p>
+    <div class="kutular">
+      <div class="kutu"><b>${r.yazilanGun}</b><span>gün yazıldı</span><small>${yuzde(r.yazilanGun/r.donemGun)} süreklilik</small></div>
+      <div class="kutu"><b>${r.planSay}</b><span>plan yapıldı</span><small>günde ort. ${bir(r.gunlukPlanOrt)}</small></div>
+      <div class="kutu"><b>${r.oran!=null?yuzde(r.oran):'–'}</b><span>gerçekleşme</span>${onceki&&onceki.oran!=null&&r.oran!=null?`<small style="color:${r.oran>=onceki.oran?'var(--yesil)':'var(--kirmizi)'}">önceki dönem ${yuzde(onceki.oran)}</small>`:''}</div>
+      <div class="kutu"><b>${r.uzSay}</b><span>üzüntü</span></div>
+      <div class="kutu"><b>${r.muSay}</b><span>mutluluk</span></div>
+      <div class="kutu"><b>${bir(r.ruhOrt)}</b><span>ruh hâli ort. (5 üzerinden)</span></div>
+    </div>
+  </div>
+  <div class="kart" style="border-top:4px solid var(--ana)">
+    <h2>Size dair yorum</h2>
+    <p class="alt">Kendi yazdıklarınızdan otomatik olarak çıkarılan gözlemler.</p>
+    ${Y.map(y=>`<div class="yorum"><h3>${y.baslik}</h3>${y.p.filter(Boolean).map(x=>x.startsWith('<ul')?x:`<p>${x}</p>`).join('')}</div>`).join('')}
+    <p class="uyari-not">Bu yorumlar yalnızca sizin yazdığınız kayıtlardaki sayılara ve tekrarlara dayanır; kendinizi tanımanıza yardımcı olmak içindir, psikolojik bir değerlendirme yerine geçmez. Uzun süre devam eden yoğun üzüntü ya da çaresizlik hissinde güvendiğiniz biriyle ve bir uzmanla konuşmanız iyi olur.</p>
+  </div>`;
+
+  if(r.planSay){
+    html += `<div class="iki">
+      <div class="kart"><h2>Alanlara göre gerçekleşme</h2><p class="alt">Hangi konularda planladığımı yapabiliyorum?</p>
+        <div class="cubuklar">${r.alanlar.map(a=>cubuk(a.ad, a.oran||0, a.oran!=null?`${yuzde(a.oran)} · ${a.plan}`:`– · ${a.plan}`, a.oran>=.75?'y':a.oran>=.45?'s':'k')).join('')}</div>
+        <p class="uyari-not">Sağdaki sayı: gerçekleşme oranı · toplam plan</p></div>
+      <div class="kart"><h2>Haftanın günlerine göre</h2><p class="alt">Hangi günler daha verimli?</p>
+        <div class="cubuklar">${r.haftaGunleri.map(h=>cubuk(h.ad, h.oran||0, h.oran!=null?`${yuzde(h.oran)} · ${h.n}`:'–', h.oran>=.75?'y':h.oran>=.45?'s':'k')).join('')}</div></div>
+    </div>`;
+    if(r.haftalar.length >= 2){
+      html += `<div class="kart"><h2>Haftadan haftaya seyir</h2><p class="alt">Sütun: haftalık gerçekleşme oranı · alttaki sayı: o haftanın ruh hâli ortalaması</p>
+        <div class="sutunlar">${r.haftalar.map(h=>`<div class="sutun"><em>${h.oran!=null?Math.round(h.oran*100):''}</em><i style="height:${(h.oran||0)*100}%;background:${oranRenk(h.oran)}"></i></div>`).join('')}</div>
+        <div class="sutun-etiket">${r.haftalar.map(h=>`<span>${kisaTarih(h.bas)}<br>${h.ruh?bir(h.ruh):''}</span>`).join('')}</div></div>`;
+    }
+    html += `<div class="iki">
+      <div class="kart"><h2>Yapamama sebeplerim</h2><p class="alt">Beni en çok ne durduruyor?</p>
+        ${r.sebepler.length?`<div class="cubuklar">${r.sebepler.map(([s,n])=>cubuk(s, n/r.sebepler[0][1], n+' kez','k')).join('')}</div>`:'<div class="bos">Yapılamayan iş yok.</div>'}</div>
+      <div class="kart"><h2>Sürekli ertelediklerim · Alışkanlıklarım</h2><p class="alt">Tekrar tekrar yazılan işler</p>
+        ${r.ertelenenler.length||r.istikrarli.length?`<table class="tablo"><tr><th>İş</th><th>Plan</th><th>Oran</th></tr>
+          ${r.ertelenenler.map(e=>`<tr><td><span style="color:var(--kirmizi)">●</span> ${esc(e.metin)}</td><td>${e.n}</td><td>${yuzde(e.oran)}</td></tr>`).join('')}
+          ${r.istikrarli.map(e=>`<tr><td><span style="color:var(--yesil)">●</span> ${esc(e.metin)}</td><td>${e.n}</td><td>${yuzde(e.oran)}</td></tr>`).join('')}</table>
+          <p class="uyari-not"><span style="color:var(--kirmizi)">●</span> sık ertelenen &nbsp; <span style="color:var(--yesil)">●</span> istikrarla yapılan</p>`:'<div class="bos">Aynı işin birkaç kez yazılması gerekiyor.</div>'}</div>
+    </div>`;
+  }
+  html += `<div class="iki">
+    <div class="kart uzuntu"><h2>Beni üzenler</h2><p class="alt">Konulara göre · ${r.uzSay} kayıt</p>${temaBlok(r.uzTema,'m')}
+      <div class="blok-baslik">Ortak kelimeler</div>${kelime(r.uzKelime)}
+      <div class="blok-baslik">Örnekler</div>${ornekler(r.uzTema)||'<div class="bos">–</div>'}</div>
+    <div class="kart mutluluk"><h2>Beni mutlu edenler</h2><p class="alt">Konulara göre · ${r.muSay} kayıt</p>${temaBlok(r.muTema,'s')}
+      <div class="blok-baslik">Ortak kelimeler</div>${kelime(r.muKelime)}
+      <div class="blok-baslik">Örnekler</div>${ornekler(r.muTema)||'<div class="bos">–</div>'}</div>
+  </div>`;
+  if(r.enIyiGunler.length || r.enZorGunler.length){
+    const gl = l => l.map(d=>`<li><b>${kisaTarih(d.s)}</b> (${RUH[d.ruh]}): ${[...d.mu.map(x=>'☀ '+esc(x.metin)), ...d.uz.map(x=>'☁ '+esc(x.metin))].slice(0,3).join(' · ')||'—'}</li>`).join('');
+    html += `<div class="iki"><div class="kart"><h2>En güzel günlerim</h2><p class="alt">O günlerde neler vardı?</p><ul class="ornekler">${gl(r.enIyiGunler)||'<li>—</li>'}</ul></div>
+      <div class="kart"><h2>En zor günlerim</h2><p class="alt">O günlerde neler vardı?</p><ul class="ornekler">${gl(r.enZorGunler)||'<li>—</li>'}</ul></div></div>`;
+  }
+  if(r.ogrenme.length) html += `<div class="kart"><h2>Bu dönemde öğrendiklerim</h2><ul class="ornekler">${r.ogrenme.slice(-12).reverse().map(o=>`<li><b>${kisaTarih(o.gun)}:</b> ${esc(o.metin)}</li>`).join('')}</ul></div>`;
+  $('#s-rapor').innerHTML = html;
+}
+function yorumDuzMetin(Y){
+  return Y.map(y => y.baslik.toLocaleUpperCase('tr') + '\n' + y.p.filter(Boolean).map(p => p.replace(/<li>/g,'\n• ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'")).join('\n')).join('\n\n');
+}
+function derinMetin(r){
+  const s = [];
+  s.push(`Aşağıda ${uzunTarih(r.bas)} – ${uzunTarih(r.son)} dönemine ait kişisel günlüğümün özeti var. Bu günlüğü kendimi tanımak için tutuyorum. Lütfen bana nazik ama dürüst bir dille şunları yorumla: (1) planlama alışkanlığım ve beni durduran şeyler, (2) beni üzen ortak konular, (3) beni mutlu eden ortak konular, (4) bunlar arasındaki bağlantılar, (5) önümüzdeki dönem için 3–5 somut ve küçük öneri. Psikolojik teşhis koyma.\n`);
+  s.push(`SAYILAR: ${r.yazilanGun}/${r.donemGun} gün yazıldı; ${r.planSay} plan; gerçekleşme ${r.oran!=null?yuzde(r.oran):'-'} (tam ${r.yapildi}, kısmen ${r.kismen}, yapılamadı ${r.yapilamadi}); plan dışı yapılan ${r.plandisi}; ruh hâli ort. ${bir(r.ruhOrt)}/5; enerji ort. ${bir(r.enerjiOrt)}/5.`);
+  s.push('ALANLARA GÖRE GERÇEKLEŞME: ' + r.alanlar.map(a=>`${a.ad} ${a.oran!=null?yuzde(a.oran):'-'} (${a.plan} plan)`).join('; '));
+  s.push('YAPAMAMA SEBEPLERİ: ' + (r.sebepler.map(([a,n])=>`${a} ${n}`).join('; ')||'-'));
+  s.push('SIK ERTELENENLER: ' + (r.ertelenenler.map(e=>`${e.metin} (${e.n} plan, ${e.yapama} yapılamadı)`).join('; ')||'-'));
+  s.push('\nGÜN GÜN KAYITLAR:');
+  for(const d of r.gunler){
+    const g = veri.gunler[d]; const satir = [`\n${uzunTarih(d)}${g.ruh?` — ruh hâli ${g.ruh}/5`:''}${g.enerji?`, enerji ${g.enerji}/5`:''}`];
+    const pl = g.planlar.map(x=>`${x.metin} [${x.alan}] → ${x.plandisi?'plan dışı yapıldı':({bekliyor:'işaretlenmedi',yapildi:'yapıldı',kismen:'kısmen',yapilamadi:'yapılamadı'+(x.sebep?' ('+x.sebep+')':'')})[x.durum]}`);
+    if(pl.length) satir.push('  Planlar: ' + pl.join('; '));
+    if(g.uzuntuler.length) satir.push('  Üzüntüler: ' + g.uzuntuler.map(x=>`${x.metin} [${x.alan}]`).join('; '));
+    if(g.mutluluklar.length) satir.push('  Mutluluklar: ' + g.mutluluklar.map(x=>`${x.metin} [${x.alan}]`).join('; '));
+    if(g.sukurler.length) satir.push('  Şükür: ' + g.sukurler.map(x=>x.metin).join('; '));
+    if((g.ogrendim||'').trim()) satir.push('  Öğrendim: ' + g.ogrendim.trim());
+    if((g.not||'').trim()) satir.push('  Not: ' + g.not.trim().replace(/\s+/g,' '));
+    s.push(satir.join('\n'));
+  }
+  return s.join('\n');
+}
+async function kopyala(metin, mesaj){
+  try{ await navigator.clipboard.writeText(metin); toast(mesaj); }
+  catch(e){ const t = document.createElement('textarea'); t.value = metin; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast(mesaj); }
+}
+$('#s-rapor').addEventListener('click', e => {
+  const d = e.target.closest('[data-donem]');
+  if(d){ const v = d.dataset.donem; raporDonem = /^\d+$/.test(v) ? +v : v; if(v==='ozel' && !ozelBas){ ozelSon = bugun(); ozelBas = gunEkle(ozelSon, -29); } return renderRapor(); }
+  const b = e.target.closest('[data-is]'); if(!b) return;
+  if(b.dataset.is === 'yazdir'){ document.querySelectorAll('.sekme').forEach(s=>s.classList.remove('yazdir')); $('#s-rapor').classList.add('yazdir'); window.print(); }
+  if(b.dataset.is === 'yorum-kopyala') kopyala(yorumDuzMetin(sonYorum), 'Yorum panoya kopyalandı.');
+  if(b.dataset.is === 'derin-kopyala'){
+    if(confirm('Bu metin, seçili dönemdeki bütün günlük yazılarınızı içerir. Yalnızca güvendiğiniz bir yere (örneğin Claude ile kendi sohbetinize) yapıştırın. Kopyalansın mı?')) kopyala(derinMetin(sonRapor), 'Metin kopyalandı. Claude sohbetine yapıştırabilirsiniz.');
+  }
+});
+$('#s-rapor').addEventListener('change', e => {
+  if(e.target.id === 'ozel-bas'){ ozelBas = e.target.value; renderRapor(); }
+  if(e.target.id === 'ozel-son'){ ozelSon = e.target.value; renderRapor(); }
+});
+
+/* ============ YEDEK & AYARLAR ============ */
+function renderAyar(){
+  const son = localStorage.getItem('gm.sonYedek');
+  const adimIOS = `<ol class="adimlar"><li>Bu adresi iPhone/iPad'de <b>Safari</b> ile açın: <b>${SITE}</b></li><li>Alttaki <b>Paylaş</b> düğmesine <span class="paylas-simge"></span> dokunun.</li><li>Listeden <b>“Ana Ekrana Ekle”</b>yi seçin (görünmüyorsa listeyi aşağı kaydırın).</li><li>Sağ üstte <b>Ekle</b>'ye dokunun. Ana ekranınızda <b>Gün Muhasebem</b> simgesi belirir.</li></ol>`;
+  const adimAndroid = `<ol class="adimlar"><li>Bu adresi Android telefonda <b>Chrome</b> ile açın: <b>${SITE}</b></li><li>Sağ üstteki <b>⋮</b> menüsüne dokunun.</li><li><b>“Uygulamayı yükle”</b> ya da <b>“Ana ekrana ekle”</b>yi seçin, sonra <b>Yükle</b>'ye dokunun.</li></ol>`;
+  const adimMasa = `<ol class="adimlar"><li><b>Windows / Mac'te Chrome veya Edge:</b> adres çubuğunun sağındaki <b>yükle</b> simgesine tıklayın ya da menüden “Uygulamayı yükle”yi seçin.</li><li><b>Mac'te Safari:</b> üst menüden <b>Dosya → Dock'a Ekle</b>.</li></ol>`;
+  const kurKart = `<div class="kart" style="border-top:4px solid var(--ana)"><h2>Telefona ve bilgisayara kurulum</h2>
+    ${kurulu() ? '<p><b>✓ Gün Muhasebem bu cihazda uygulama olarak kurulu.</b> İnternet olmadan da açılır.</p>' :
+      dosyadan() ? `<p>Şu an programı bilgisayarınızdaki bir dosyadan açtınız. Kurmak için şu adresi açın: <b>${SITE}</b></p>` :
+      kurIstemi ? '<p>Bu cihaza tek dokunuşla kurabilirsiniz:</p><button class="dugme ana" data-is="kur">Gün Muhasebem’i kur</button>' :
+      '<p>Gün Muhasebem; Android, iPhone, iPad, Windows ve Mac’e uygulama gibi kurulur. Mağazadan indirmek gerekmez, ücretsizdir.</p>'}
+    <div class="platform"><h3>iPhone / iPad</h3>${adimIOS}</div>
+    <div class="platform"><h3>Android</h3>${adimAndroid}</div>
+    <div class="platform"><h3>Bilgisayar</h3>${adimMasa}</div>
+    <p class="uyari-not">Her cihazın günlüğü ayrıdır: telefona yazdıklarınız bilgisayarda görünmez. Bir cihazdan ötekine geçmek için aşağıdan yedek alıp öbür cihazda “Yedekten geri yükle” deyin. Kurulu uygulamayı silmeden önce mutlaka yedek alın.</p>
+  </div>`;
+  $('#s-ayar').innerHTML = kurKart + `
+  <div class="kart"><h2>Günlüğünüz nerede saklanıyor?</h2>
+    <p>Yazdığınız her şey <b>yalnızca bu bilgisayarda, bu tarayıcının içinde</b> saklanır. İnternete gönderilmez, kimse göremez. Bu yüzden ara sıra yedek almanız çok önemlidir: uygulama silinir ya da tarayıcı verileri temizlenirse günlük de silinir. Telefonda “Yedeği al” düğmesi paylaşma ekranını açar; yedeği <b>Dosyalar’a ya da Drive’a kaydedebilir</b> veya kendinize gönderebilirsiniz.</p>
+    <p class="alt">Son yedek: ${son ? uzunTarih(son) : 'henüz alınmadı'}</p>
+    <div class="arac-cubuk">
+      <button class="dugme ana" data-is="yedek-al">Yedeği al (.json)</button>
+      <label class="dugme" style="display:inline-flex;align-items:center">Yedekten geri yükle<input type="file" id="yedek-dosya" accept=".json,application/json" hidden></label>
+    </div>
+  </div>
+  <div class="kart"><h2>Uygulamayı örnek verilerle deneyin</h2>
+    <p>Raporların nasıl göründüğünü hemen görmek isterseniz, son 3 aya ait hayalî bir günlükle uygulamayı deneyebilirsiniz. Kendi günlüğünüz bundan etkilenmez.</p>
+    <div class="arac-cubuk">${ornekMod?'<button class="dugme ana" data-is="ornek-cik">Kendi günlüğüme dön</button>':'<button class="dugme" data-is="ornek-gir">Örnek verilerle dene</button>'}</div>
+  </div>
+  <div class="kart"><h2>Nasıl kullanılır?</h2>
+    <ul class="ornekler" style="font-size:.95rem">
+      <li><b>Sabah:</b> “Bugün yapmak istediklerim” bölümüne işlerinizi madde madde yazın ve konusunu seçin. En önemli bir-iki işi ★ ile işaretleyin.</li>
+      <li><b>Gün içinde / akşam:</b> her işi “Yaptım”, “Kısmen” veya “Yapamadım” diye işaretleyin. Yapamadıklarınız için sebebini seçin; isterseniz ertesi güne aktarın.</li>
+      <li><b>Akşam muhasebesi (5 dk):</b> bugünkü üzüntülerinizi ve mutluluklarınızı ayrı ayrı yazın, ruh hâlinizi ve enerjinizi işaretleyin, şükrettiklerinizi ve öğrendiğiniz bir şeyi ekleyin.</li>
+      <li><b>Haftada bir:</b> “Raporlar ve Yorum” sekmesinden son haftanın raporuna bakın. Ayda bir de aylık raporu okuyun.</li>
+      <li><b>Daha derin yorum:</b> raporda “Daha derin yorum için metni kopyala” düğmesiyle dönemin kayıtlarını kopyalayıp Claude ile kendi sohbetinize yapıştırabilirsiniz.</li>
+    </ul>
+  </div>
+  <div class="kart"><h2>Tüm verileri sil</h2>
+    <p class="alt">Bu işlem geri alınamaz. Önce yedek almanızı öneririm.</p>
+    <button class="dugme tehlike" data-is="hepsini-sil">${ornekMod?'Örnek verileri sil':'Günlüğümün tamamını sil'}</button>
+  </div>`;
+}
+$('#s-ayar').addEventListener('click', e => {
+  const b = e.target.closest('[data-is]'); if(!b) return;
+  const is = b.dataset.is;
+  if(is === 'yedek-al') yedekAl();
+  if(is === 'kur') uygulamayiKur();
+  if(is === 'ornek-gir'){ ornekVeriUret(); sessionStorage.setItem('gm.ornek','1'); location.reload(); }
+  if(is === 'ornek-cik'){ sessionStorage.removeItem('gm.ornek'); location.reload(); }
+  if(is === 'hepsini-sil'){
+    if(confirm('Bütün kayıtlar kalıcı olarak silinecek. Emin misiniz?') && confirm('Son kez soruyorum: geri dönüşü yok. Silinsin mi?')){
+      veri = {surum:1, gunler:{}}; kaydet(); toast('Silindi.'); renderAyar();
+    }
+  }
+});
+$('#s-ayar').addEventListener('change', e => {
+  if(e.target.id !== 'yedek-dosya' || !e.target.files[0]) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try{
+      const v = JSON.parse(fr.result); if(!v || typeof v.gunler !== 'object') throw 0;
+      const n = Object.keys(v.gunler).length, mevcut = Object.keys(veri.gunler).length;
+      const birlestir = mevcut && confirm(`Yedekte ${n} gün var. Şu an ${mevcut} gün kayıtlı.\n\nTamam: yedeği mevcut günlüğe EKLE (aynı günlerde yedek esas alınır)\nİptal: tamamen yedekle DEĞİŞTİR`);
+      if(!birlestir && mevcut && !confirm('Mevcut günlük tamamen silinip yedekle değiştirilecek. Emin misiniz?')) return;
+      veri = birlestir ? {surum:1, gunler:{...veri.gunler, ...v.gunler}} : v;
+      kaydet(); toast('Yedek yüklendi.'); renderAyar(); renderOrnekBant();
+    }catch(err){ alert('Bu dosya geçerli bir Gün Muhasebem yedeği değil.'); }
+  };
+  fr.readAsText(e.target.files[0]);
+});
+
+/* ============ Örnek veri ============ */
+function ornekVeriUret(){
+  let t = 20261205; const rnd = () => { t |= 0; t = t + 0x6D2B79F5 | 0; let x = Math.imul(t ^ t >>> 15, 1 | t); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+  const sec = a => a[Math.floor(rnd()*a.length)];
+  const PL = [['Sabah namazını vaktinde kılmak','İbadet / Maneviyat',.85],['Kur\'an\'dan bir sayfa okumak','İbadet / Maneviyat',.7],['30 dakika yürüyüş','Sağlık / Spor',.4],['Spor salonuna gitmek','Sağlık / Spor',.3],['Makale düzeltmelerini bitirmek','İş',.55],['E-postaları yanıtlamak','İş',.85],['Ders videosunu kaydetmek','İş',.7],['Kitaptan 20 sayfa okumak','Okuma / Öğrenme',.6],['İngilizce kelime çalışmak','Okuma / Öğrenme',.35],['Annemi aramak','Aile',.8],['Çocuklarla oyun oynamak','Aile',.7],['Mutfak dolabını düzenlemek','Ev işleri',.3],['Faturaları ödemek','Para',.9],['Erken yatmak','Sağlık / Spor',.35],['Arkadaşıma mesaj atmak','İnsan ilişkileri',.65]];
+  const UZ = [['İşler yetişmedi, kendime kızdım','Kendim'],['Trafikte çok vakit kaybettim','Diğer'],['Annemle kısa konuşabildim, annemi özledim','Aile'],['Toplantıda sözüm kesildi','İş'],['Yürüyüşe yine çıkamadım','Kendim'],['Bir arkadaşım beni kırdı','İnsan ilişkileri'],['Başım ağrıdı, gün verimsiz geçti','Sağlık / Spor'],['Planladığım işlerin yarısı kaldı','Kendim'],['Beklenmedik bir masraf çıktı','Para'],['Telefonla çok vakit harcadım','Kendim'],['İşte yine yetiştirilmesi gereken iş çıktı','İş'],['Çocuklara sesimi yükselttim, üzüldüm','Aile']];
+  const MU = [['Çocuklarla birlikte kahvaltı ettik','Aile'],['Bir öğrencim teşekkür mesajı gönderdi','İş'],['Sabah namazından sonra huzurla çay içtim','İbadet / Maneviyat'],['Makalem için olumlu dönüş geldi','İş'],['Annemle uzun uzun sohbet ettik','Aile'],['Güzel bir kitap bitirdim','Okuma / Öğrenme'],['Akşam yürüyüşünde hava çok güzeldi','Sağlık / Spor'],['Eski bir dostla karşılaştım','İnsan ilişkileri'],['Eşimle çay içip sohbet ettik','Aile'],['Yeni bir şey öğrendim','Okuma / Öğrenme'],['İşlerimi erkenden bitirdim','Kendim'],['Çocuklarla parkta yürüdük','Aile']];
+  const SK = ['Sağlık','Ailemin huzuru','Sıcak bir ev','İşim','Güzel dostlar','Namaz kılabilmek','Annemin hayatta olması'];
+  const SB = [['Zaman yetmedi',5],['İçimden gelmedi',3],['Unuttum',2],['Yorgundum / rahatsızdım',2],['Beklenmedik iş çıktı',2],['Plan çok büyüktü',1],['Başkasına bağlıydı',1]];
+  const sebepSec = () => { const top = SB.reduce((a,x)=>a+x[1],0); let r = rnd()*top; for(const [s,w] of SB){ if((r-=w)<0) return s; } return SB[0][0]; };
+  const v = {surum:1, gunler:{}}, bug = bugun();
+  for(let i=95; i>=0; i--){
+    const s = gunEkle(bug, -i); if(rnd() < .14) continue;
+    const hg = strTarih(s).getDay();
+    const g = bosGun(), n = 2 + Math.floor(rnd()*6);
+    const secilen = [...PL].sort(()=>rnd()-.5).slice(0, n);
+    let puan = 0;
+    for(const [metin, alan, p] of secilen){
+      let olas = p - (n>=5 ? .18 : 0) - (hg===1 ? .12 : 0) + (hg===6||hg===0 ? .05 : 0);
+      const x = {id:yeniId(), metin, alan, onemli: rnd()<.2, durum:'bekliyor'};
+      if(i > 0){ const r = rnd(); x.durum = r < olas ? 'yapildi' : r < olas + .1 ? 'kismen' : 'yapilamadi'; if(x.durum==='yapilamadi' && rnd()<.9) x.sebep = sebepSec(); puan += PUAN[x.durum]; }
+      g.planlar.push(x);
+    }
+    if(rnd() < .35) g.planlar.push({id:yeniId(), metin:sec(['Komşuya yardım ettim','Eski notlarımı düzenledim','Bir öğrenciyle uzun görüştüm','Bahçeyi suladım']), alan:sec(['İnsan ilişkileri','Kendim','İş','Ev işleri']), durum:'yapildi', plandisi:true});
+    const oran = puan / n;
+    const uzN = rnd() < .55 ? 1 + (oran < .5 && rnd()<.5 ? 1 : 0) : 0, muN = rnd() < .8 ? 1 + (rnd()<.4?1:0) : 0;
+    for(let k=0;k<uzN;k++){ const [m,a] = oran<.5 && rnd()<.5 ? sec([UZ[0],UZ[4],UZ[7]]) : sec(UZ); g.uzuntuler.push({id:yeniId(), metin:m, alan:a}); }
+    for(let k=0;k<muN;k++){ const [m,a] = sec(MU); g.mutluluklar.push({id:yeniId(), metin:m, alan:a}); }
+    if(rnd() < .5) g.sukurler.push({id:yeniId(), metin:sec(SK)});
+    if(rnd() < .2) g.ogrendim = sec(['Yorgunken aldığım kararlar beni pişman ediyor.','Sabah erken başladığımda gün daha bereketli geçiyor.','Hayır demeyi öğrenmem gerekiyor.','Kısa bir yürüyüş bile zihnimi açıyor.']);
+    if(i > 0){
+      let ruh = 2 + oran*1.6 + g.mutluluklar.length*.5 - g.uzuntuler.length*.6 + (g.mutluluklar.some(x=>x.alan==='Aile') ? .5 : 0) + (rnd()-.5);
+      g.ruh = Math.max(1, Math.min(5, Math.round(ruh)));
+      g.enerji = Math.max(1, Math.min(5, Math.round(2.5 + oran*1.5 + (rnd()-.5)*1.5)));
+    }
+    v.gunler[s] = g;
+  }
+  localStorage.setItem(DEMO_ANAHTAR, JSON.stringify(v));
+}
+
+/* ============ Başlat ============ */
+window.addEventListener('afterprint', () => document.querySelectorAll('.sekme').forEach(s=>s.classList.remove('yazdir')));
+renderOrnekBant();
+renderBugun();
+</script>
+</body>
+</html>
