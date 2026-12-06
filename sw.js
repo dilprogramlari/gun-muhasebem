@@ -1,7 +1,7 @@
 /* Gün Muhasebem: uygulamayı telefona kurulabilir ve internetsiz çalışır yapar.
    Her yayından önce SURUM'u artırın (v2, v3…); telefonlar yeni sürümü buradan anlar.
    Yalnızca kendi 'gunmuhasebem-' önbelleklerine dokunur (aynı adresteki diğer programlarınkine değil). */
-var SURUM = 'gunmuhasebem-v2';
+var SURUM = 'gunmuhasebem-v3';
 var DOSYALAR = ['./', 'index.html', 'manifest.json', 'ikon-180.png', 'ikon-192.png', 'ikon-512.png', 'ikon-maskable-512.png'];
 
 self.addEventListener('install', function (e) {

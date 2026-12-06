@@ -883,7 +883,6 @@ function renderRapor(){
     <div class="arac-cubuk">
       <button class="dugme" data-is="yazdir">Yazdır / PDF olarak kaydet</button>
       <button class="dugme" data-is="yorum-kopyala">Yorumu kopyala</button>
-      <button class="dugme" data-is="derin-kopyala" title="Günlük metinlerinizi içerir">Daha derin yorum için metni kopyala</button>
     </div>
   </div>
   <div class="rapor-baslik-yazdir"><h1>Gün Muhasebem — Dönem Raporu</h1><p>${uzunTarih(bas)} – ${uzunTarih(son)}</p></div>
@@ -948,27 +947,6 @@ function renderRapor(){
 function yorumDuzMetin(Y){
   return Y.map(y => y.baslik.toLocaleUpperCase('tr') + '\n' + y.p.filter(Boolean).map(p => p.replace(/<li>/g,'\n• ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'")).join('\n')).join('\n\n');
 }
-function derinMetin(r){
-  const s = [];
-  s.push(`Aşağıda ${uzunTarih(r.bas)} – ${uzunTarih(r.son)} dönemine ait kişisel günlüğümün özeti var. Bu günlüğü kendimi tanımak için tutuyorum. Lütfen bana nazik ama dürüst bir dille şunları yorumla: (1) planlama alışkanlığım ve beni durduran şeyler, (2) beni üzen ortak konular, (3) beni mutlu eden ortak konular, (4) bunlar arasındaki bağlantılar, (5) önümüzdeki dönem için 3–5 somut ve küçük öneri. Psikolojik teşhis koyma.\n`);
-  s.push(`SAYILAR: ${r.yazilanGun}/${r.donemGun} gün yazıldı; ${r.planSay} plan; gerçekleşme ${r.oran!=null?yuzde(r.oran):'-'} (tam ${r.yapildi}, kısmen ${r.kismen}, yapılamadı ${r.yapilamadi}); plan dışı yapılan ${r.plandisi}; ruh hâli ort. ${bir(r.ruhOrt)}/5; enerji ort. ${bir(r.enerjiOrt)}/5.`);
-  s.push('ALANLARA GÖRE GERÇEKLEŞME: ' + r.alanlar.map(a=>`${a.ad} ${a.oran!=null?yuzde(a.oran):'-'} (${a.plan} plan)`).join('; '));
-  s.push('YAPAMAMA SEBEPLERİ: ' + (r.sebepler.map(([a,n])=>`${a} ${n}`).join('; ')||'-'));
-  s.push('SIK ERTELENENLER: ' + (r.ertelenenler.map(e=>`${e.metin} (${e.n} plan, ${e.yapama} yapılamadı)`).join('; ')||'-'));
-  s.push('\nGÜN GÜN KAYITLAR:');
-  for(const d of r.gunler){
-    const g = veri.gunler[d]; const satir = [`\n${uzunTarih(d)}${g.ruh?` — ruh hâli ${g.ruh}/5`:''}${g.enerji?`, enerji ${g.enerji}/5`:''}`];
-    const pl = g.planlar.map(x=>`${x.metin} [${x.alan}] → ${x.plandisi?'plan dışı yapıldı':({bekliyor:'işaretlenmedi',yapildi:'yapıldı',kismen:'kısmen',yapilamadi:'yapılamadı'+(x.sebep?' ('+x.sebep+')':'')})[x.durum]}`);
-    if(pl.length) satir.push('  Planlar: ' + pl.join('; '));
-    if(g.uzuntuler.length) satir.push('  Üzüntüler: ' + g.uzuntuler.map(x=>`${x.metin} [${x.alan}]`).join('; '));
-    if(g.mutluluklar.length) satir.push('  Mutluluklar: ' + g.mutluluklar.map(x=>`${x.metin} [${x.alan}]`).join('; '));
-    if(g.sukurler.length) satir.push('  Şükür: ' + g.sukurler.map(x=>x.metin).join('; '));
-    if((g.ogrendim||'').trim()) satir.push('  Öğrendim: ' + g.ogrendim.trim());
-    if((g.not||'').trim()) satir.push('  Not: ' + g.not.trim().replace(/\s+/g,' '));
-    s.push(satir.join('\n'));
-  }
-  return s.join('\n');
-}
 async function kopyala(metin, mesaj){
   try{ await navigator.clipboard.writeText(metin); toast(mesaj); }
   catch(e){ const t = document.createElement('textarea'); t.value = metin; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast(mesaj); }
@@ -979,9 +957,6 @@ $('#s-rapor').addEventListener('click', e => {
   const b = e.target.closest('[data-is]'); if(!b) return;
   if(b.dataset.is === 'yazdir'){ document.querySelectorAll('.sekme').forEach(s=>s.classList.remove('yazdir')); $('#s-rapor').classList.add('yazdir'); window.print(); }
   if(b.dataset.is === 'yorum-kopyala') kopyala(yorumDuzMetin(sonYorum), 'Yorum panoya kopyalandı.');
-  if(b.dataset.is === 'derin-kopyala'){
-    if(confirm('Bu metin, seçili dönemdeki bütün günlük yazılarınızı içerir. Yalnızca güvendiğiniz bir yere (örneğin Claude ile kendi sohbetinize) yapıştırın. Kopyalansın mı?')) kopyala(derinMetin(sonRapor), 'Metin kopyalandı. Claude sohbetine yapıştırabilirsiniz.');
-  }
 });
 $('#s-rapor').addEventListener('change', e => {
   if(e.target.id === 'ozel-bas'){ ozelBas = e.target.value; renderRapor(); }
@@ -1023,7 +998,6 @@ function renderAyar(){
       <li><b>Gün içinde / akşam:</b> her işi “Yaptım”, “Kısmen” veya “Yapamadım” diye işaretleyin. Yapamadıklarınız için sebebini seçin; isterseniz ertesi güne aktarın.</li>
       <li><b>Akşam muhasebesi (5 dk):</b> bugünkü üzüntülerinizi ve mutluluklarınızı ayrı ayrı yazın, ruh hâlinizi ve enerjinizi işaretleyin, şükrettiklerinizi ve öğrendiğiniz bir şeyi ekleyin.</li>
       <li><b>Haftada bir:</b> “Raporlar ve Yorum” sekmesinden son haftanın raporuna bakın. Ayda bir de aylık raporu okuyun.</li>
-      <li><b>Daha derin yorum:</b> raporda “Daha derin yorum için metni kopyala” düğmesiyle dönemin kayıtlarını kopyalayıp Claude ile kendi sohbetinize yapıştırabilirsiniz.</li>
     </ul>
   </div>
   <div class="kart"><h2>✉️ Bize Yazın</h2>
